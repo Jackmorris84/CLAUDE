@@ -34,3 +34,11 @@ Es gibt drei brauchbare Fotos, alle als Screenshots mit mittlerer Qualität. Fü
 ## Verknüpft mit
 - [[KFZ-Referat Design und Layout]]
 - [[KFZ-Referat Umzugszubehör]]
+
+## Nachtrag: Facebook-Foto und Facebook-Seite
+- Neues Foto: `00_Inbox/KFZ-Referat-Fotos/foto-transit-weiss-facebook.png` (Screenshot eines Facebook-Beitrags der Seite „KFZ-Referat Autovermietung", vom 9. Feb., Beitrag „1 of 2").
+- Zeigt einen **weißen Ford Transit** (Hochdach, mittlere/lange Variante) von der Seite, ohne sichtbares Kennzeichen. Aufkleber „TRANSPORTERVERMIETUNG · KFZ REFERAT · AN DER UNI FRANKFURT · 069 / 798 23048 · www.KFZ-REFERAT.de". Das ist die **neuere Beschriftung** (schwarz-rotes KFZ-Logo mit Pfeil). Bildqualität gut, Hintergrund neutral (Hinterhof/Parkplatz).
+- Der Fuhrpark ist also gemischt: ältere rote und neuere weiße Transit. ❓ unklar: Wird der Fuhrpark auf Weiß umgestellt? Dann sollten die Website-Fotos dazu passen.
+- Facebook-Link vom Auftraggeber: https://www.facebook.com/share/1eUEheSTP9/ (Seite „KFZ-Referat Autovermietung"). Nicht abgerufen: Facebook-Share-Links verlangen meist Anmeldung und waren in dieser Sitzung nicht prüfbar. Bitte Original-Beitrag bei Bedarf als Foto-Quelle prüfen (Rechte beim Auftraggeber).
+- Website: Facebook nur als einfacher Textlink im Footer, **keine** Facebook-Einbettung, kein Like-Button, wegen Datenschutz (keine Cookies/Tracker). ❓ unklar: Soll Facebook im Footer verlinkt werden? Instagram oder weitere Kanäle vorhanden?
+- Wichtig fürs Logo: Die Fahrzeugbeschriftung nutzt weiterhin das alte Logo mit Pfeil-Blitz. Beim Logo-Entwurf 1 prüfen, ob es zur Fahrzeugbeschriftung passt.
