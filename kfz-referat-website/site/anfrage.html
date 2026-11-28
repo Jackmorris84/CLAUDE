@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anfrage &amp; Bestellung – KFZ-Referat Autovermietung</title>
+<meta name="description" content="Verfügbarkeit erfragen und Transporter bestellen: telefonisch, per WhatsApp, E-Mail oder Formular.">
+<meta name="theme-color" content="#17325F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="draft">Entwurf – <mark class="todo">gelb markierte Stellen</mark> sind noch Platzhalter und werden ersetzt.</div>
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="index.html" aria-label="KFZ-Referat Autovermietung – Startseite"><img src="assets/logo.svg" alt="KFZ-Referat Autovermietung" width="110" height="57"></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menü</button>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <ul><li><a href="fahrzeuge.html">Fahrzeuge</a></li><li><a href="preise.html">Preise</a></li><li><a href="tipps.html">Ablauf &amp; Tipps</a></li><li><a href="anfahrt.html">Anfahrt</a></li><li><a href="a-z.html">Infos A–Z</a></li></ul>
+      <a class="btn btn-red" href="anfrage.html">Anfragen</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head"><div class="container"><h1>Anfrage &amp; Bestellung</h1><p>Erst Verfügbarkeit erfragen – dann bestellen.</p></div></section>
+<section class="section"><div class="container grid c2">
+  <div>
+    <h2>Anfrage</h2>
+    <p>Falls Sie Fragen zu Preisen, Konditionen oder Verfügbarkeit haben, können Sie sich jederzeit bei uns melden:</p>
+    <div class="btn-row" style="margin-top:8px">
+      <a class="btn btn-red" href="tel:+4969705469">069/70 54 69</a>
+      <a class="btn btn-red" href="tel:+496979823048">069/79 82 30 48</a>
+      <a class="btn btn-wa" href="https://wa.me/49XXXXXXXXXX?text=Hallo%20KFZ-Referat%2C%20ich%20m%C3%B6chte%20die%20Verf%C3%BCgbarkeit%20eines%20Transporters%20anfragen.%20Fahrzeug%3A%20%E2%80%A6%20Zeitraum%3A%20%E2%80%A6" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-line" href="mailto:transporter@kfz-referat.de">transporter@kfz-referat.de</a>
+    </div>
+    <p style="margin-top:16px">Telefonisch erreichen Sie uns während der Öffnungszeiten: Mo–Fr 8.30–18.00 Uhr, Sa 8.30–9.30 und 17.00–18.00 Uhr. <span class="status" data-open-status></span></p>
+    <p><small>Hinweis zu WhatsApp: Beim Klick öffnet sich WhatsApp (Meta). Nachrichten verarbeitet dann WhatsApp. <mark class="todo">Antwortzeiten festlegen</mark></small></p>
+  </div>
+  <div>
+    <h2>Das Wichtigste in Kürze</h2>
+    <div class="note"><ul>
+      <li>Nur private Nutzung, keine Weitervermietung, keine Renn- oder Sportfahrten.</li>
+      <li>Verbindlich reserviert wird beim Vertragsabschluss: Ausweis oder Meldebestätigung, Führerschein, Anzahlung und Kaution (<mark class="todo">Kaution: Höhe</mark>).</li>
+      <li>Kostenloser Rücktritt bis 7 Tage vor Fahrtantritt, danach Stornogebühr (<mark class="todo">Stornosätze</mark>). Unter 24 Std.: volle Grundgebühr.</li>
+      <li>Rückgabe vollgetankt in Frankfurt, mit Tankquittung.</li>
+      <li>Vollkasko mit Selbstbeteiligung (max. 1.200 €).</li>
+    </ul><p style="margin:.6em 0 0"><a href="agb.html">Vollständige AGB lesen</a></p></div>
+  </div>
+</div></section>
+
+<section class="section soft" id="bestellung-formular"><div class="container">
+  <h2>Bestellung</h2>
+  <div class="note warn"><b>Füllen Sie das Formular erst aus, wenn Sie sich vorher über die Verfügbarkeit erkundigt haben. Das Formular ist NICHT für Anfragen.</b></div>
+  <p class="lead" style="margin-top:20px">Hiermit bestelle ich verbindlich</p>
+  <form id="bestellung" action="mailto:transporter@kfz-referat.de" method="post" enctype="text/plain">
+    <label for="fahrzeug">einen</label>
+    <select id="fahrzeug" name="fahrzeug" required><option value="" disabled selected>Bitte auswählen</option>
+      <option value="klein">Ford Transit Custom (Klein)</option><option value="gross">Ford Transit 3,1 t (Groß)</option><option value="maxi">Ford Transit 3,5 t (Maxi)</option></select>
+    <div class="row2"><div><label for="von">vom</label><input id="von" name="von" type="date" required></div>
+    <div><label for="von_zeit">um</label><select id="von_zeit" name="von_zeit" required><option value="" disabled selected>Bitte Uhrzeit auswählen</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option></select></div></div>
+    <div class="row2"><div><label for="bis">bis zum</label><input id="bis" name="bis" type="date" required></div>
+    <div><label for="bis_zeit">um</label><select id="bis_zeit" name="bis_zeit" required><option value="" disabled selected>Bitte Uhrzeit auswählen</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option></select></div></div>
+    <label for="name">Vorname Name</label><input id="name" name="name" type="text" autocomplete="name" required>
+    <label for="strasse">Straße</label><input id="strasse" name="strasse" type="text" autocomplete="street-address" required>
+    <label for="ort">PLZ Ort</label><input id="ort" name="ort" type="text" autocomplete="postal-code" required>
+    <label for="tel">Telefon</label><input id="tel" name="tel" type="tel" autocomplete="tel" required>
+    <label for="mail">E-Mail</label><input id="mail" name="mail" type="email" autocomplete="email" required>
+    <label for="zubehoer">Zubehör (optional)</label><input id="zubehoer" name="zubehoer" type="text" placeholder="z. B. 20 Umzugskartons, 1 Sackkarre">
+    <label class="check"><input type="checkbox" required> <span>Ich bestätige die <a href="agb.html" target="_blank">AGB</a> gelesen zu haben und erkenne die Stornosätze an.</span></label>
+    <label class="check"><input type="checkbox" required> <span>Ich bestätige die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen zu haben.</span></label>
+    <p>Achten Sie bitte auf die Richtigkeit und Vollständigkeit Ihrer Einträge.</p>
+    <p style="color:var(--red);font-weight:700">Die Bestellung wird nur versendet, wenn alle Felder ausgefüllt wurden.</p>
+    <button class="btn btn-red" type="submit">Abschicken</button>
+    <p class="form-msg" id="form-msg" aria-live="polite"></p>
+    <p><small>Beim Abschicken öffnet sich Ihr Mailprogramm mit der fertigen Nachricht an transporter@kfz-referat.de. Es werden keine Daten auf dieser Website gespeichert.</small></p>
+  </form>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <img class="logo" src="assets/logo-weiss.svg" alt="KFZ-Referat Autovermietung" width="220" height="113">
+        <p>Bockenheimer Landstr. 133<br>60325 Frankfurt am Main</p>
+        <p>Tel: <a href="tel:+496979823048">069/79 82 30 48</a> oder <a href="tel:+4969705469">069/70 54 69</a><br>Fax: 069/70 79 00 40<br>E-Mail: <a href="mailto:transporter@kfz-referat.de">transporter@kfz-referat.de</a></p>
+      </div>
+      <div>
+        <h2>Öffnungszeiten</h2>
+        <p><b>Mo – Fr:</b> 8.30 – 18.00 Uhr<br><b>Sa:</b> 8.30 – 9.30 Uhr, 17.00 – 18.00 Uhr</p>
+        <p><span class="status" data-open-status></span></p>
+        <p>Kooperationspartner des KFZ-Referats:<br><a href="https://www.asta.uni-frankfurt.de" rel="noopener">AStA der Goethe-Universität</a></p>
+      </div>
+      <div>
+        <h2>Mehr</h2>
+        <ul class="foot-links">
+          <li><a href="anfrage.html">Anfrage &amp; Bestellung</a></li>
+          <li><a href="tipps.html#beachten">Bitte beachten</a></li>
+          <li><a href="links.html">Links</a></li>
+          <li><a href="agb.html">AGB</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="https://www.facebook.com/share/1eUEheSTP9/" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/kfzreferat" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">Alle Preise inkl. 19&nbsp;% MwSt. · Wir verwenden keine Cookies und keine Tracker.</p>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/49XXXXXXXXXX?text=Hallo%20KFZ-Referat%2C%20ich%20m%C3%B6chte%20die%20Verf%C3%BCgbarkeit%20eines%20Transporters%20anfragen.%20Fahrzeug%3A%20%E2%80%A6%20Zeitraum%3A%20%E2%80%A6" target="_blank" rel="noopener" aria-label="Per WhatsApp anfragen" data-placeholder="WhatsApp-Nummer fehlt"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M16 4C9.4 4 4 9.1 4 15.4c0 2.3.7 4.4 1.9 6.2L4.5 28l6.6-1.7a12.4 12.4 0 0 0 4.9 1c6.6 0 12-5.100 12-11.400S22.600 4 16 4z"/><path d="M11.500 11.200c.4 3.700 3.600 7.300 8.200 8.800l1.700-1.900-3-1.500-1.200 1c-1.400-.7-2.600-1.900-3.300-3.300l1-1.200-1.500-3z" fill="#fff" stroke="none"/></svg><span>WhatsApp</span></a>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

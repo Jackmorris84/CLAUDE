@@ -1,0 +1,129 @@
+/* KFZ-Referat – kleines Skript ohne Abhängigkeiten, ohne Cookies, ohne Tracking. */
+(function () {
+  "use strict";
+  var d = document;
+  d.documentElement.classList.remove("no-js");
+  d.documentElement.classList.add("js");
+
+  /* Mobile Navigation */
+  var tg = d.querySelector(".nav-toggle"), nav = d.getElementById("nav");
+  if (tg && nav) {
+    tg.addEventListener("click", function () {
+      var o = nav.classList.toggle("open");
+      tg.setAttribute("aria-expanded", o ? "true" : "false");
+    });
+  }
+
+  /* Tabs (Preise) */
+  var tabs = d.querySelectorAll('[role="tab"]');
+  function showTab(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("aria-controls") === id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      var p = d.getElementById(t.getAttribute("aria-controls"));
+      if (p) p.hidden = !on;
+    });
+  }
+  if (tabs.length) {
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        showTab(t.getAttribute("aria-controls"));
+        history.replaceState(null, "", "#" + t.getAttribute("aria-controls"));
+      });
+    });
+    var h = location.hash.replace("#", "");
+    showTab(d.getElementById(h) && d.getElementById(h).getAttribute("role") === "tabpanel" ? h : tabs[0].getAttribute("aria-controls"));
+  }
+
+  /* Öffnungsstatus (Zeit in Frankfurt) */
+  var st = d.querySelectorAll("[data-open-status]");
+  if (st.length) {
+    var parts = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+    var g = function (t) { return (parts.find(function (p) { return p.type === t; }) || {}).value; };
+    var wd = g("weekday").replace(".", ""), m = parseInt(g("hour"), 10) * 60 + parseInt(g("minute"), 10);
+    var win = { Mo: [[510, 1080]], Di: [[510, 1080]], Mi: [[510, 1080]], Do: [[510, 1080]], Fr: [[510, 1080]], Sa: [[510, 570], [1020, 1080]], So: [] }[wd] || [];
+    var open = win.some(function (w) { return m >= w[0] && m < w[1]; });
+    st.forEach(function (el) {
+      el.textContent = open ? "Jetzt geöffnet" : "Jetzt geschlossen";
+      el.classList.add(open ? "open" : "closed");
+    });
+  }
+
+  /* A–Z Suche */
+  var q = d.getElementById("az-search");
+  if (q) {
+    q.addEventListener("input", function () {
+      var v = q.value.trim().toLowerCase();
+      d.querySelectorAll(".az-entry").forEach(function (e) {
+        e.hidden = v && e.textContent.toLowerCase().indexOf(v) === -1;
+      });
+    });
+  }
+
+  /* Preisrechner */
+  var T = window.TARIFE, f = d.getElementById("calc");
+  if (T && f) {
+    var el = function (n) { return f.elements[n]; };
+    var eur = function (x) { return x.toLocaleString("de-DE", { style: "currency", currency: "EUR" }); };
+    var out = d.getElementById("calc-out");
+    function fill(sel, items) {
+      sel.innerHTML = "";
+      items.forEach(function (it) {
+        var o = d.createElement("option"); o.value = it.v; o.textContent = it.t; if (it.dis) o.disabled = true; sel.appendChild(o);
+      });
+    }
+    function sync() {
+      var lang = el("tarif").value === "lang", veh = el("fz").value;
+      f.querySelector("[data-student]").hidden = lang;
+      var cur = el("zeit").value;
+      if (lang) fill(el("zeit"), T.langstrecke.bloecke.map(function (b, i) { return { v: i, t: b.zeitraum }; }));
+      else fill(el("zeit"), T.normaltarif.zeitraeume.map(function (z, i) { return { v: i, t: z.gruppe + ": " + z.name, dis: z.preise[veh] == null }; }));
+      if (cur && el("zeit").querySelector('option[value="' + cur + '"]:not([disabled])')) el("zeit").value = cur;
+      else { var first = el("zeit").querySelector("option:not([disabled])"); if (first) el("zeit").value = first.value; }
+      calc();
+    }
+    function calc() {
+      var lang = el("tarif").value === "lang", veh = el("fz").value, km = Math.max(0, parseInt(el("km").value, 10) || 0), z = parseInt(el("zeit").value, 10);
+      var html = "";
+      if (lang) {
+        var b = T.langstrecke.bloecke[z], keys = Object.keys(b.preise).map(Number).sort(function (a, c) { return a - c; });
+        var pick = keys.filter(function (k) { return k >= km; })[0] || keys[keys.length - 1];
+        var base = b.preise[pick][veh], extra = km > pick ? (km - pick) * T.langstrecke.kmPreisZusatz[veh] : 0;
+        html = '<div class="sum">' + eur(base + extra) + '</div><small>Paket „' + pick + ' km“ ' + eur(base) + (extra ? " + " + (km - pick) + " Zusatz-km (" + eur(extra) + ")" : "") + ", inkl. MwSt. und Vollkasko</small>";
+      } else {
+        var zz = T.normaltarif.zeitraeume[z], g = zz.preise[veh];
+        if (g == null) { out.innerHTML = "<small>Für diese Kombination gibt es keinen Preis.</small>"; return; }
+        var kmc = km * T.normaltarif.kmPreis[veh], tot = g + kmc, rab = el("student").checked ? tot * T.normaltarif.studentenrabattProzent / 100 : 0;
+        html = '<div class="sum">' + eur(tot - rab) + '</div><small>Grundgebühr ' + eur(g) + " + " + km + " km à " + eur(T.normaltarif.kmPreis[veh]) + (rab ? " − 10 % Studierendenrabatt" : "") + ", inkl. MwSt. und Vollkasko</small>";
+      }
+      out.innerHTML = html + "<br><small>Richtpreis, unverbindlich. Verbindlich ist der Vertrag im Büro.</small>";
+    }
+    ["tarif", "fz"].forEach(function (n) { el(n).addEventListener("change", sync); });
+    ["zeit", "student"].forEach(function (n) { el(n).addEventListener("change", calc); });
+    el("km").addEventListener("input", calc);
+    sync();
+  }
+
+  /* Bestellformular -> E-Mail im Mailprogramm (kein Server nötig) */
+  var bf = d.getElementById("bestellung");
+  if (bf) {
+    bf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = function (n) { return (bf.elements[n].value || "").trim(); };
+      var fz = bf.elements.fahrzeug.options[bf.elements.fahrzeug.selectedIndex].text;
+      var body = [
+        "Bestellung (verbindlich)", "",
+        "Fahrzeug: " + fz,
+        "Von: " + v("von") + " um " + v("von_zeit") + " Uhr",
+        "Bis: " + v("bis") + " um " + v("bis_zeit") + " Uhr", "",
+        "Name: " + v("name"), "Straße: " + v("strasse"), "PLZ/Ort: " + v("ort"),
+        "Telefon: " + v("tel"), "E-Mail: " + v("mail"), "",
+        "Zubehör: " + (v("zubehoer") || "–"), "",
+        "AGB gelesen, Stornosätze anerkannt: ja", "Datenschutzerklärung gelesen: ja"
+      ].join("\n");
+      var href = "mailto:transporter@kfz-referat.de?subject=" + encodeURIComponent("Bestellung " + fz + " " + v("von")) + "&body=" + encodeURIComponent(body);
+      d.getElementById("form-msg").textContent = "Ihr Mailprogramm öffnet sich mit der fertigen Nachricht. Bitte dort auf „Senden“ klicken.";
+      location.href = href;
+    });
+  }
+})();
