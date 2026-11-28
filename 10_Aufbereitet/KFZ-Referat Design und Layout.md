@@ -38,3 +38,12 @@ Die neue Website nutzt drei Farben: **Weiß** als Fläche, **Rot** als Markenakz
 ## Verknüpft mit
 - [[KFZ-Referat Logo - Entwurf 1]]
 - [[KFZ-Referat Website - Bestandsaufnahme und Seitenplan]]
+
+## WhatsApp-Button (Nachtrag 2026-11-28)
+- Wunsch des Auftraggebers: Website mit WhatsApp-Button.
+- Umsetzung: schwebender Button unten rechts (mobil) und Button im Header/Kontaktblock; Link `https://wa.me/<Nummer>?text=<vorbelegter Text>`, z. B. „Hallo KFZ-Referat, ich möchte die Verfügbarkeit eines Transporters anfragen: Fahrzeug …, Zeitraum …".
+- Button in WhatsApp-Grün (#25D366) ist Markenvorgabe von WhatsApp und weicht von Weiß-Rot-Blau ab; Alternative: Button in Blau mit WhatsApp-Symbol.
+- ❓ unklar: WhatsApp-Nummer. Die bekannten Nummern (069/79 82 30 48, 069/70 54 69) sind Festnetz; WhatsApp braucht normalerweise eine Mobilnummer oder ein WhatsApp-Business-Konto.
+- ❓ unklar: Wer beantwortet Nachrichten und zu welchen Zeiten (Öffnungszeiten Mo–Fr 8.30–18.00)?
+- Datenschutz: Der Klick öffnet WhatsApp (Meta). Daten werden erst beim Absenden dort verarbeitet. Das muss in der Datenschutzerklärung ergänzt werden (die Bestandserklärung sagt, Bestelldaten gingen ausschließlich per E-Mail). Kein Widget/Skript von WhatsApp einbinden, nur ein einfacher Link.
+- Hinweis: Verbindliche Buchungen laufen laut Ablauf weiter nur über Büro/Telefon/Formular; WhatsApp ist für Verfügbarkeitsanfragen gedacht.
