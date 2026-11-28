@@ -67,3 +67,9 @@ KFZ-Referat ist eine Transporter-Autovermietung in Frankfurt (Kooperationspartne
 
 ## Verknüpft mit
 - [[KFZ-Referat Website Neubau - Plan]]
+
+## Logo (Nachtrag)
+- Altes Logo: Rohmaterial `00_Inbox/KFZ-Referat-Screenshots/logo-alt.png`. Pinsel-/Graffiti-Schriftzug „KFZ" in Schwarz mit rotem Blitz-/Pfeilelement, kleines „REFERAT", darunter „AUTOVERMIETUNG" in gesperrter Serifenschrift. Niedrige Auflösung, pixelig.
+- Entscheidung des Auftraggebers: Logo soll neu gemacht werden.
+- Beizubehalten (Wiedererkennung): Schwarz/Rot, Kürzel „KFZ", Zusatz „Referat" und „Autovermietung".
+- ❓ unklar: Soll ich einen Logo-Entwurf als SVG liefern (2–3 Varianten) oder macht der Auftraggeber/ein Designer das Logo? Schriftzug „Referat" weiterhin Teil des Namens?
