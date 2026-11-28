@@ -16,15 +16,15 @@ Die erste Version der neuen Website liegt als statische Seite in `kfz-referat-we
 - Bestellformular: öffnet das Mailprogramm mit fertiger Mail an transporter@kfz-referat.de (kein Server nötig, passt zur Datenschutzerklärung). Der alte Spam-Schutz (Rechenfrage) entfällt, weil kein Server speichert.
 - WhatsApp: schwebender Button + Buttons auf Start und Anfrage, Link `wa.me/<Nummer>` mit vorbelegtem Text.
 - Fotos: Kennzeichen verwischt, drei Fahrzeugfotos + Zubehörfoto + Lageplan als Bilder; Fahrzeugkarten nutzen schematische Zeichnungen.
-- Selbstbeteiligung: ⚠ Annahme **max. 1.200 €** (Auftraggeber: „ich glaube 1200"), auf der Seite bei „Unfall" als Platzhalter zur Bestätigung markiert.
+- Selbstbeteiligung: ⚠ Annahme **max. 1.200 €** (Bestandstexte nennen 700, 1.000 und 1.200 €; siehe [[KFZ-Referat A-Z Infos (A-V) und Widersprüche]]) (Auftraggeber: „ich glaube 1200"), auf der Seite bei „Unfall" als Platzhalter zur Bestätigung markiert.
 - Logo: Entwurf in Marineblau (#17325F) und Rot (#D6001C), Text als Pfade, Dateien `site/assets/logo.svg`, `logo-weiss.svg`, `favicon.svg`.
 - Technisch geprüft: Seiten rendern auf Handy und Desktop, Preisrechner rechnet korrekt (Normal: 45 € + 50 km × 0,25 € = 57,50 €; Langstrecke 350 km → 500-km-Paket), Formularvalidierung ok, keine Konsolenfehler.
 
 ## Offene Punkte (gelb markiert auf der Seite)
 - ❓ unklar: WhatsApp-Nummer und Antwortzeiten.
-- ❓ unklar: Stornosätze, Kaution, Barzahlung.
+- ✅ Kaution (mind. 50 €) und Barzahlung sind jetzt geklärt (aus A–Z). ❓ unklar: Stornosätze (Zahlen fehlen).
 - ❓ unklar: Selbstbeteiligung 1.200 € (bestätigen) und MB Sprinter ja/nein.
-- ❓ unklar: Infos A–V, Registerangaben im Impressum, Hosting-Angabe im Datenschutz.
+- ✅ Infos A–V sind eingebaut (77 Einträge). ❓ unklar: Registerangaben im Impressum, Hosting-Angabe im Datenschutz.
 - ❓ unklar: Link-Prüfung, Kartenkoordinaten, Fahrzeugfoto-Zuordnung, Rechte an Fotos.
 - ❓ unklar: Formular heißt „Bestellung" und sagt „verbindlich" (wie im Bestand), obwohl der Vertrag im Büro zustande kommt.
 

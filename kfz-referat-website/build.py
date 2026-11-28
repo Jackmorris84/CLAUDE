@@ -394,14 +394,15 @@ def p_anfrage():
       <a class="btn btn-wa" href="{WA_URL}" target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn btn-line" href="mailto:{MAIL}">{MAIL}</a>
     </div>
-    <p style="margin-top:16px">Telefonisch erreichen Sie uns während der Öffnungszeiten: Mo–Fr 8.30–18.00 Uhr, Sa 8.30–9.30 und 17.00–18.00 Uhr. <span class="status" data-open-status></span></p>
+    <p style="margin-top:16px"><b>Tipp:</b> Wochenenden sind früh ausgebucht. Am besten Wochenend-Termine etwa 2 Wochen, werktags 3–4 Tage im Voraus reservieren.</p>
+    <p>Telefonisch erreichen Sie uns während der Öffnungszeiten: Mo–Fr 8.30–18.00 Uhr, Sa 8.30–9.30 und 17.00–18.00 Uhr. <span class="status" data-open-status></span></p>
     <p><small>Hinweis zu WhatsApp: Beim Klick öffnet sich WhatsApp (Meta). Nachrichten verarbeitet dann WhatsApp. {todo("Antwortzeiten festlegen")}</small></p>
   </div>
   <div>
     <h2>Das Wichtigste in Kürze</h2>
     <div class="note"><ul>
       <li>Nur private Nutzung, keine Weitervermietung, keine Renn- oder Sportfahrten.</li>
-      <li>Verbindlich reserviert wird beim Vertragsabschluss: Ausweis oder Meldebestätigung, Führerschein, Anzahlung und Kaution ({todo("Kaution: Höhe")}).</li>
+      <li>Verbindlich reserviert wird beim Vertragsabschluss: Ausweis oder Meldebestätigung, Führerschein, Zahlung der Grundgebühr in bar und Kaution (mindestens 50 €, wird nach Rückgabe zurückgezahlt bzw. mit den gefahrenen Kilometern verrechnet).</li>
       <li>Kostenloser Rücktritt bis 7 Tage vor Fahrtantritt, danach Stornogebühr ({todo("Stornosätze")}). Unter 24 Std.: volle Grundgebühr.</li>
       <li>Rückgabe vollgetankt in Frankfurt, mit Tankquittung.</li>
       <li>Vollkasko mit Selbstbeteiligung (max. 1.200 €).</li>
@@ -446,7 +447,7 @@ BEACHTEN = [
                            "Beim beladenen Fahrzeug an die Sicherung der Ladung denken, so dass bei eventueller abrupter Bremsung keine Schäden entstehen."]),
     ("Beim Parken", ["Hier gilt: Sind Sie zu Zweit, lassen Sie sich immer einwinken. Sind Sie allein, seien Sie äußerst vorsichtig und holen Sie sich zur Not Hilfe. Pfosten, Blumenkübel, Straßenschilder, Laternen und Lichtreklamen sind Ihre oftmals unsichtbaren Gegner."]),
     ("Das Tanken", ["Sie bekommen das Fahrzeug von uns vollgetankt und bringen es deshalb bitte auch wieder vollgetankt zurück. Bitte belegen Sie dies mit der Tankquittung. Falls der Wagen nicht vollgetankt ist, berechnen wir zusätzlich 0,12 - 0,16 € pro gefahrenen Kilometer."]),
-    ("Unfall", ["Unsere Fahrzeuge sind zwar vollkaskoversichert, aber: Bei einem schuldhaften Unfall und einem Schaden am Mietfahrzeug und/oder am gegnerischen Fahrzeug oder einer anderen Sache wird eine Selbstbeteiligung von maximal 1.200 € fällig. <mark class=\"todo\">Betrag bitte bestätigen (Bestandsseite nannte hier 1.000 €)</mark>",
+    ("Unfall", ["Unsere Fahrzeuge sind zwar vollkaskoversichert, aber: Bei einem schuldhaften Unfall und einem Schaden am Mietfahrzeug und/oder am gegnerischen Fahrzeug oder einer anderen Sache wird eine Selbstbeteiligung von maximal 1.200 € fällig. <mark class=\"todo\">Betrag bitte bestätigen (Bestandsseiten nannten 700 €, 1.000 € und 1.200 €)</mark>",
                 "Unfälle oder Beschädigungen an dem Mietfahrzeug oder Beschädigungen, die mittels des gemieteten Fahrzeugs an anderen Fahrzeugen, Gegenständen oder Personen verursacht wurden, müssen umgehend dem KFZ-REFERAT gemeldet werden.",
                 "Bei nicht gemeldeten Unfällen und Schäden kann der Versicherungsschutz entfallen."]),
 ]
@@ -464,7 +465,7 @@ def p_tipps():
     <li><strong>Stichtag</strong>zeitnah, bis dahin Vertrag im Büro.</li>
     <li><strong>Vertrag</strong>Ausweis/Reisepass, Führerscheine, Grundgebühr und Kaution in bar.</li>
   </ol>
-  <div class="note"><b>Zum Vertragsabschluss bitte mitbringen:</b> Personalausweis/Reisepass, Führerscheine, die Grundgebühr und die Kaution in bar. {todo("Barzahlung auch für Kaution? Höhe der Kaution?")}</div>
+  <div class="note"><b>Zum Vertragsabschluss bitte mitbringen:</b> Personalausweis oder Reisepass, Führerscheine (im Original), die Grundgebühr und die Kaution in bar. Bezahlt wird grundsätzlich vor der Anmietung in bar und in Euro. Die Kaution beträgt mindestens 50 €; sie wird nach Abgabe des Fahrzeugs zurückgezahlt bzw. mit den gefahrenen Kilometern verrechnet.</div>
   <div class="btn-row"><a class="btn btn-red" href="anfrage.html">Verfügbarkeit anfragen</a></div>
 </div></section>
 <section class="section soft" id="beachten"><div class="container">
@@ -476,34 +477,75 @@ def p_tipps():
     write("tipps.html", layout("tipps.html", "Ablauf & Tipps – KFZ-Referat Autovermietung", "So läuft die Anmietung ab und worauf Sie beim Fahren, Parken, Tanken und bei Unfällen achten sollten.", body))
 
 
-AZ = [
-    ("W", "Warnweste", "Fahrzeugen liegt jeweils eine Weste bei."),
-    ("W", "Waschmaschine", "Sauschwer, sollte man den starken Jungs überlassen, die Sackkarre benutzen oder lieber gleich in den Waschsalon gehen."),
-    ("W", "Winter", "Kalte Jahreszeit. Bricht plötzlich auch über Frankfurt herein. Die Folgen sind Schnee, Glatteis und zugefrorene Fensterscheiben. Deshalb bitte zusätzliche Zeit einberechnen fürs Freikratzen und vorsichtige Langsamfahren."),
-    ("W", "Wochenende", 'Fast immer ausgebucht, siehe <a href="anfrage.html">Reservierung</a>.'),
-    ("X", "Xanten", 'BAB Frankfurt – Köln – Oberhausen – Emmerich, Ausfahrt Wesel, B 58/B 57. Die einfache Fahrt beträgt 296 Kilometer, dafür gibt es schon einen preiswerten <a href="preise.html#langstrecke">Langstreckentarif</a>.'),
-    ("Z", "Zzzzzzz…", "Irgendwann wollen wir auch mal schlafen gehen. Deshalb machen wir um 18 Uhr Feierabend."),
+AZ_WZ = [
+    ("Warnweste", "Fahrzeugen liegt jeweils eine Weste bei."),
+    ("Waschmaschine", "Sauschwer, sollte man den starken Jungs überlassen, die Sackkarre benutzen oder lieber gleich in den Waschsalon gehen."),
+    ("Winter", "Kalte Jahreszeit. Bricht plötzlich auch über Frankfurt herein. Die Folgen sind Schnee, Glatteis und zugefrorene Fensterscheiben. Deshalb bitte zusätzliche Zeit einberechnen fürs Freikratzen und vorsichtige Langsamfahren."),
+    ("Wochenende", "Fast immer ausgebucht, siehe Reservierung."),
+    ("Xanten", "BAB Frankfurt – Köln – Oberhausen – Emmerich, Ausfahrt Wesel, B 58/B 57. Die einfache Fahrt beträgt 296 Kilometer, dafür gibt es schon einen preiswerten Langstreckentarif."),
+    ("Zzzzzzz…", "Irgendwann wollen wir auch mal schlafen gehen. Deshalb machen wir um 18 Uhr Feierabend."),
 ]
+# Werte, die auf den Preisseiten anders stehen: (alt, neu, Hinweis)
+AZ_FIX = {
+    "Bücherkartons": [("Für 2,- €", "Für 2,50 €", "Bestandstext nannte 2,- € und Maße 44 × 35 × 50 cm; Preisseite: 2,50 € und 35 × 50 × 45 cm")],
+    "Umzugskartons": [("(Rauminhalt: 115 Liter)", "(Rauminhalt: 120 Liter)", "Bestandstext nannte 115 Liter, Preisseite 120 Liter")],
+    "Sackkarre": [("5,- €", "7,- €", "Bestandstext nannte 5,- €, Preisseite 7,- €")],
+    "Tragegurte": [("für 5,- €", "für 3,- €", "Bestandstext nannte 5,- €, Preisseite 3,- €")],
+    "Selbstbeteiligung": [("max. 700,- €", "max. 1.200,- €", "Bestandstext nannte 700,- €, andere Seiten 1.000 € und 1.200 €")],
+    "Versicherung": [("max. 700,- €", "max. 1.200,- €", "Bestandstext nannte 700,- €, andere Seiten 1.000 € und 1.200 €")],
+}
+AZ_LINKS = {"Reservierung": None, "Wochenende": ("Reservierung", "anfrage.html"), "Samstag": ("Reservierung", "anfrage.html"),
+            "Xanten": ("Langstreckentarif", "preise.html#langstrecke")}
+
+
+def az_key(t):
+    return t.casefold().replace("ä", "a").replace("ö", "o").replace("ü", "u").replace("ß", "ss")
+
+
+def az_entries():
+    raw = open(os.path.join(VAULT, "00_Inbox/KFZ-Referat A-Z Teil A-V (Rohtext).md"), encoding="utf-8").read().split("\n", 2)[2]
+    items = []
+    for blk in re.split(r"\n\s*\n", raw):
+        lines = [l.strip() for l in blk.strip().splitlines() if l.strip()]
+        if not lines:
+            continue
+        title, text = lines[0], " ".join(lines[1:])
+        if len(title) > 2 and title[0] == title[1] and title[0].isupper():
+            title = title[1:]  # "BBiodiesel" -> "Biodiesel" (Buchstabenkopf im Original)
+        items.append((title, text))
+    items += AZ_WZ
+    return items
 
 
 def p_az():
-    have = {a for a, *_ in AZ}
-    nav = "".join(f'<a href="#b{c}">{c}</a>' if c in have else f"<span>{c}</span>" for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    entries = az_entries()
+    for t, _ in entries:
+        pass
+    entries.sort(key=lambda e: az_key(e[0]))
+    letters = sorted({az_key(t)[0].upper() for t, _ in entries})
+    nav = "".join(f'<a href="#b{c}">{c}</a>' if c in letters else f"<span>{c}</span>" for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
     out, last = "", None
-    for a, t, x in AZ:
-        if a != last:
-            out += f'<h2 class="az-letter" id="b{a}">{a}</h2>'
-            last = a
-        out += f'<div class="az-entry"><h3>{t}</h3><p>{x}</p></div>'
+    for t, x in entries:
+        l = az_key(t)[0].upper()
+        if l != last:
+            out += f'<h2 class="az-letter" id="b{l}">{l}</h2>'
+            last = l
+        body_txt = E(x)
+        for old, new, note in AZ_FIX.get(t, []):
+            body_txt = body_txt.replace(E(old), E(new)) + f" {todo(note)}"
+        lk = AZ_LINKS.get(t)
+        if lk:
+            body_txt = body_txt.replace(E(lk[0]), f'<a href="{lk[1]}">{lk[0]}</a>', 1)
+        out += f'<div class="az-entry"><h3>{E(t)}</h3><p>{body_txt}</p></div>'
     body = page_head("Infos von A bis Z", "Kurz, knapp und mit einem Augenzwinkern.") + f"""
 <section class="section"><div class="container prose" style="max-width:800px">
-  <p class="note">{todo("Die Einträge A–V fehlen noch und werden nachgeliefert.")}</p>
+  <p class="note">{todo("Texte stammen aus der Bestandsseite. Einige Einträge wirken veraltet (z. B. Stein am Bockenheimer Depot, Parkplatz Gräfstraße/Heizkraftwerk, Studentischer Schnelldienst, Telefonbuch) und nennen Mercedes Sprinter, die Fahrzeugseite aber nur Ford Transit. Bitte prüfen.")}</p>
   <label for="az-search">Suchen</label>
   <input id="az-search" type="search" placeholder="z. B. Winter" style="width:100%;font:inherit;padding:12px 14px;border:1px solid #9FB1C7;border-radius:10px">
   <div class="az-nav" aria-label="Buchstaben">{nav}</div>
   {out}
 </div></section>"""
-    write("a-z.html", layout("a-z.html", "Infos A–Z – KFZ-Referat Autovermietung", "Praktische Infos rund um die Transportermiete – von Winter bis Xanten.", body))
+    write("a-z.html", layout("a-z.html", "Infos A–Z – KFZ-Referat Autovermietung", "Praktische Infos rund um die Transportermiete – von Anhänger bis Zzzz.", body))
 
 
 def p_anfahrt():
