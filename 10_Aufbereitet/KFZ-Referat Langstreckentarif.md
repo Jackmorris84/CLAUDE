@@ -30,7 +30,7 @@ Inklusive Vollkasko (max. 1200 € Selbstbeteiligung) und 19 % MwSt. Wagen vollg
 ## Offene Punkte
 - ❓ unklar: Selbstbeteiligung: Preisseiten (Normal + Langstrecke) sagen „maximal 1200 €", „Bitte beachten" sagt 1000 €. Zweimal 1200 € spricht eher für 1200, aber Bestätigung nötig.
 - ❓ unklar: Studentenrabatt 10 % gilt laut Bestand nur im Normaltarif; im Langstreckentarif nicht erwähnt. Annahme: gilt dort nicht (bitte bestätigen).
-- ❓ unklar: Mehrere Preise sind zwischen Zeilen gleich (z. B. 48-Std. Werktags 300 km und Wochenende Sa 9–Mo 8:30 mit 300 km sind je Fahrzeug nicht identisch). Unplausible Werte vor Livegang gegenprüfen (Screenshots wurden von Hand übertragen).
+- ❓ unklar: Die Preise wurden von Screenshots von Hand übertragen. Vor dem Livegang noch einmal Zeile für Zeile gegen die Originalseite prüfen.
 - ❓ unklar: Maxi-Preis für 4 Stunden im Normaltarif ist „-,-" (nicht buchbar).
 
 ## Wann brauche ich das?
