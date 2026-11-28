@@ -246,5 +246,44 @@
   "Alle Preise inkl. 19 % MwSt.",
   "Wagen vollgetankt übergeben und zurück; sonst 0,12-0,16 EUR/km Aufschlag"
  ],
- "quelle": "Screenshots 00_Inbox/KFZ-Referat-Screenshots/preise + langstreckenpreise"
+ "quelle": "Screenshots 00_Inbox/KFZ-Referat-Screenshots/preise + langstreckenpreise",
+ "zubehoer": {
+  "kaufen": [
+   {
+    "name": "Umzugskartons",
+    "beschreibung": "35 x 50 x 68 cm, zweiwellig, 120 l",
+    "preis": 3.0
+   },
+   {
+    "name": "Bücherkartons",
+    "beschreibung": "35 x 50 x 45 cm, zweiwellig, 75 l",
+    "preis": 2.5
+   },
+   {
+    "name": "Gebrauchte Kartons (soweit verfügbar)",
+    "preis": 1.5
+   }
+  ],
+  "rueckkauf": "Gebrauchte Kartons kaufen wir für 1,- EUR zurück, wenn sie nicht beschädigt sind.",
+  "mieten": [
+   {
+    "name": "Tragegurte",
+    "preis": 3.0
+   },
+   {
+    "name": "Sackkarre",
+    "preis": 7.0
+   },
+   {
+    "name": "Rollwagen",
+    "preis": 3.0
+   }
+  ],
+  "gratis": [
+   {
+    "name": "Decken (bitte wieder zusammenlegen)",
+    "hinweis": "kostet nur, wenn's nicht zurückkommt"
+   }
+  ]
+ }
 }
