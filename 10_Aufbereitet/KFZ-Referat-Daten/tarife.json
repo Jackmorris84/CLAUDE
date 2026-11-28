@@ -1,0 +1,250 @@
+{
+ "fahrzeuge": {
+  "klein": "Ford Transit Custom (Klein)",
+  "gross": "Ford Transit 3,1 t (Groß)",
+  "maxi": "Ford Transit 3,5 t (Maxi)"
+ },
+ "normaltarif": {
+  "kmPreis": {
+   "klein": 0.25,
+   "gross": 0.3,
+   "maxi": 0.3
+  },
+  "studentenrabattProzent": 10,
+  "zeitraeume": [
+   {
+    "gruppe": "Mo-Fr",
+    "name": "4 Stunden (9-13 / 13-17)",
+    "preise": {
+     "klein": 45,
+     "gross": 55,
+     "maxi": null
+    }
+   },
+   {
+    "gruppe": "Mo-Fr",
+    "name": "8 Stunden (9-17)",
+    "preise": {
+     "klein": 65,
+     "gross": 75,
+     "maxi": 90
+    }
+   },
+   {
+    "gruppe": "Mo-Fr",
+    "name": "Nachts (17:30-8:30)",
+    "preise": {
+     "klein": 55,
+     "gross": 65,
+     "maxi": 80
+    }
+   },
+   {
+    "gruppe": "Mo-Fr",
+    "name": "24 Stunden",
+    "preise": {
+     "klein": 85,
+     "gross": 100,
+     "maxi": 110
+    }
+   },
+   {
+    "gruppe": "Wochenende",
+    "name": "Sa (9-17)",
+    "preise": {
+     "klein": 105,
+     "gross": 135,
+     "maxi": 150
+    }
+   },
+   {
+    "gruppe": "Wochenende",
+    "name": "Sa-Mo (17:30-8:30)",
+    "preise": {
+     "klein": 100,
+     "gross": 115,
+     "maxi": 140
+    }
+   },
+   {
+    "gruppe": "Wochenende",
+    "name": "Sa-Mo (9:00-8:30)",
+    "preise": {
+     "klein": 170,
+     "gross": 200,
+     "maxi": 220
+    }
+   }
+  ]
+ },
+ "langstrecke": {
+  "kmPreisZusatz": {
+   "klein": 0.25,
+   "gross": 0.3,
+   "maxi": 0.3
+  },
+  "zusatztag": {
+   "klein": 70,
+   "gross": 80,
+   "maxi": 90
+  },
+  "bloecke": [
+   {
+    "zeitraum": "Werktags (24 Stunden)",
+    "preise": {
+     "300": {
+      "klein": 110,
+      "gross": 140,
+      "maxi": 170
+     },
+     "500": {
+      "klein": 140,
+      "gross": 180,
+      "maxi": 220
+     },
+     "700": {
+      "klein": 170,
+      "gross": 220,
+      "maxi": 260
+     },
+     "900": {
+      "klein": 195,
+      "gross": 250,
+      "maxi": 300
+     },
+     "1200": {
+      "klein": 240,
+      "gross": 300,
+      "maxi": 360
+     }
+    }
+   },
+   {
+    "zeitraum": "Werktags (48 Stunden)",
+    "preise": {
+     "300": {
+      "klein": 180,
+      "gross": 220,
+      "maxi": 260
+     },
+     "500": {
+      "klein": 210,
+      "gross": 260,
+      "maxi": 310
+     },
+     "700": {
+      "klein": 240,
+      "gross": 300,
+      "maxi": 350
+     },
+     "900": {
+      "klein": 265,
+      "gross": 330,
+      "maxi": 390
+     },
+     "1200": {
+      "klein": 310,
+      "gross": 380,
+      "maxi": 450
+     }
+    }
+   },
+   {
+    "zeitraum": "Wochenende Fr. 17:30 - Sa. 17:00 (24 Stunden)",
+    "preise": {
+     "300": {
+      "klein": 150,
+      "gross": 180,
+      "maxi": 210
+     },
+     "500": {
+      "klein": 180,
+      "gross": 220,
+      "maxi": 260
+     },
+     "700": {
+      "klein": 210,
+      "gross": 260,
+      "maxi": 300
+     },
+     "900": {
+      "klein": 240,
+      "gross": 290,
+      "maxi": 340
+     },
+     "1200": {
+      "klein": 260,
+      "gross": 310,
+      "maxi": 360
+     }
+    }
+   },
+   {
+    "zeitraum": "Wochenende Sa. 17:30 - Mo. 8:30 (36 Stunden)",
+    "preise": {
+     "300": {
+      "klein": 140,
+      "gross": 170,
+      "maxi": 200
+     },
+     "500": {
+      "klein": 170,
+      "gross": 210,
+      "maxi": 250
+     },
+     "700": {
+      "klein": 200,
+      "gross": 250,
+      "maxi": 290
+     },
+     "900": {
+      "klein": 230,
+      "gross": 280,
+      "maxi": 330
+     },
+     "1200": {
+      "klein": 280,
+      "gross": 340,
+      "maxi": 390
+     }
+    }
+   },
+   {
+    "zeitraum": "Wochenende Sa. 9:00 - Mo. 8:30 (48 Stunden)",
+    "preise": {
+     "300": {
+      "klein": 190,
+      "gross": 220,
+      "maxi": 260
+     },
+     "500": {
+      "klein": 220,
+      "gross": 260,
+      "maxi": 310
+     },
+     "700": {
+      "klein": 250,
+      "gross": 300,
+      "maxi": 350
+     },
+     "900": {
+      "klein": 280,
+      "gross": 330,
+      "maxi": 390
+     },
+     "1200": {
+      "klein": 330,
+      "gross": 390,
+      "maxi": 450
+     }
+    }
+   }
+  ]
+ },
+ "hinweise": [
+  "Preise inkl. Vollkaskoversicherung (max. 1200 EUR Selbstbeteiligung)",
+  "Alle Preise inkl. 19 % MwSt.",
+  "Wagen vollgetankt übergeben und zurück; sonst 0,12-0,16 EUR/km Aufschlag"
+ ],
+ "quelle": "Screenshots 00_Inbox/KFZ-Referat-Screenshots/preise + langstreckenpreise"
+}
