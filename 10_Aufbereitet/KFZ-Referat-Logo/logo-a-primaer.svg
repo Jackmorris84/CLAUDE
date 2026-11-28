@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" role="img" aria-label="KFZ-Referat Autovermietung">
+<g transform="translate(40,20)">
+<g transform="skewX(-14)">
+  <rect x="0" y="0" width="28" height="120" fill="#111111"/>
+  <polygon points="28,66 72,0 108,0 60,68" fill="#D6001C"/>
+  <polygon points="48,64 112,120 72,120 28,90" fill="#111111"/>
+  <rect x="124" y="0" width="28" height="120" fill="#111111"/>
+  <rect x="124" y="0" width="96" height="26" fill="#111111"/>
+  <polygon points="124,50 232,50 224,72 124,72" fill="#111111"/>
+  <rect x="244" y="0" width="104" height="26" fill="#111111"/>
+  <rect x="244" y="94" width="104" height="26" fill="#111111"/>
+  <polygon points="348,26 316,26 244,94 276,94" fill="#111111"/>
+  
+</g>
+<g transform="skewX(-14)">
+  <polygon points="214,128 352,128 344,152 206,152" fill="#D6001C"/>
+  <text x="228" y="147" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="17" letter-spacing="3" fill="#fff">REFERAT</text>
+</g>
+<text x="2" y="190" font-family="Georgia,'Times New Roman',serif" font-size="25" letter-spacing="10.5" fill="#111111">AUTOVERMIETUNG</text>
+</g>
+</svg>
