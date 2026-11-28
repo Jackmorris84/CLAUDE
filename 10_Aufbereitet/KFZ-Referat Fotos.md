@@ -42,3 +42,8 @@ Es gibt drei brauchbare Fotos, alle als Screenshots mit mittlerer Qualität. Fü
 - Facebook-Link vom Auftraggeber: https://www.facebook.com/share/1eUEheSTP9/ (Seite „KFZ-Referat Autovermietung"). Nicht abgerufen: Facebook-Share-Links verlangen meist Anmeldung und waren in dieser Sitzung nicht prüfbar. Bitte Original-Beitrag bei Bedarf als Foto-Quelle prüfen (Rechte beim Auftraggeber).
 - Website: Facebook nur als einfacher Textlink im Footer, **keine** Facebook-Einbettung, kein Like-Button, wegen Datenschutz (keine Cookies/Tracker). ❓ unklar: Soll Facebook im Footer verlinkt werden? Instagram oder weitere Kanäle vorhanden?
 - Wichtig fürs Logo: Die Fahrzeugbeschriftung nutzt weiterhin das alte Logo mit Pfeil-Blitz. Beim Logo-Entwurf 1 prüfen, ob es zur Fahrzeugbeschriftung passt.
+
+## Nachtrag: Instagram
+- Instagram-Profil vom Auftraggeber: https://www.instagram.com/kfzreferat (Profilname „kfzreferat"; der Tracking-Parameter `?jplx=…` aus dem geteilten Link wird nicht übernommen).
+- Nicht abgerufen (Anmeldung/Netzwerk, in dieser Sitzung nicht geprüft). Inhalt, Follower und Aktualität ❓ unklar.
+- Website: nur als Link im Footer, zusammen mit Facebook; keine Einbettung/Feed (Datenschutz, keine Cookies/Tracker). Fotos von dort nur mit Rechten des Auftraggebers.
