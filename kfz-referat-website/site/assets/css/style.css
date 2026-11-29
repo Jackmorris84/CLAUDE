@@ -193,7 +193,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
 /* Hero: Eintritt beim Laden */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.09)}}
-.hero img.bg{animation:zoom 24s ease-out forwards;transform-origin:60% 50%}
+.hero img.bg{animation:zoom 20s ease-in-out infinite alternate;transform-origin:60% 50%}
 .hero .kicker{animation:rise .5s var(--ease) both}
 .hero h1{animation:rise .6s var(--ease) .08s both}
 .hero p{animation:rise .6s var(--ease) .16s both}
@@ -209,7 +209,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
   animation:dash 1.6s linear infinite}
 .road::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(0,0,0,.16);border-radius:2px}
 @keyframes dash{to{background-position:-56px 0}}
-.roadvan{position:absolute;bottom:10px;left:0;width:110px;animation:drive 18s linear infinite}
+.roadvan{position:absolute;bottom:10px;left:0;width:110px;animation:drive 21s linear infinite;will-change:transform}
 @keyframes drive{from{transform:translateX(-140px)}to{transform:translateX(calc(100vw + 40px))}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .wheel{transform-box:fill-box;transform-origin:center}
@@ -222,12 +222,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
 
 /* Fahrzeugkarten: Transporter rollt ein, Räder drehen */
 @keyframes roll{from{transform:translateX(46px);opacity:0}to{transform:none;opacity:1}}
-.card.in .art svg{animation:roll .8s var(--ease) calc(var(--i,0)*60ms + 120ms) both}
-.card.in .art .wheel{animation:spin .8s var(--ease) calc(var(--i,0)*60ms + 120ms) 1 reverse both}
 @media(hover:hover){
   .card{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
   .card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(20,32,46,.14)}
-  .card:hover .art .wheel{animation:spin .7s linear infinite reverse}
   .usp{transition:transform .2s var(--ease)}.usp:hover{transform:translateY(-3px)}
   .nav a:not(.btn){position:relative}
   .nav a:not(.btn)::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
@@ -261,7 +258,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
 
 /* WhatsApp: sanfter Puls alle paar Sekunden */
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,168,85,.55),0 4px 16px rgba(0,0,0,.28)}70%,100%{box-shadow:0 0 0 16px rgba(31,168,85,0),0 4px 16px rgba(0,0,0,.28)}}
-.wa-float{animation:ping 3.2s ease-out 2s infinite;transition:transform .16s var(--ease),background .15s}
+.wa-float{animation:ping 3.2s ease-out 2s infinite,wiggle .7s ease-in-out 6s 1;transition:transform .16s var(--ease),background .15s}
 .wa-float:active{transform:scale(.95)}
 
 /* Öffnungsstatus: leuchtender Punkt */
@@ -272,4 +269,87 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
   .js .rv{opacity:1!important;transform:none!important}
   .road,.roadvan{display:none}
+}
+
+
+/* ================= Bewegung v3 ================= */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Fahrzeugkarten: Transporter fährt vorwärts von rechts nach links, Endlos-Loop */
+.card .art{position:relative;overflow:hidden}
+.card .art::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:2px;
+  background:repeating-linear-gradient(90deg,rgba(23,50,95,.25) 0 18px,transparent 18px 36px)}
+.lane{position:relative;z-index:1;animation:lane var(--dur,7s) linear infinite;animation-delay:var(--del,0s);will-change:transform}
+.art-klein{--dur:6s;--del:-3s}.art-gross{--dur:7s;--del:-2s}.art-maxi{--dur:8s;--del:-5s}
+@keyframes lane{from{transform:translateX(110%)}to{transform:translateX(-110%)}}
+.lane svg{animation:bob .38s ease-in-out infinite alternate}
+.lane .wheel{animation:spin .6s linear infinite reverse}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+
+/* Hero: drei Transporter mit gleichem Tempo, versetzt */
+.roadvan.v1{width:92px;animation-delay:-2s}
+.roadvan.v2{width:112px;animation-delay:-9s}
+.roadvan.v3{width:128px;animation-delay:-16s}
+.bob{animation:bob .4s ease-in-out infinite alternate}
+.hero img.bg{translate:0 var(--py,0px)}
+
+/* Wechselndes Wort */
+.rotline{font-weight:800;color:#fff!important;font-size:clamp(1.15rem,2.6vw,1.5rem)!important;margin-bottom:.4em}
+.rot{display:inline-block;height:1.3em;overflow:hidden;vertical-align:bottom;color:#FF6B7D}
+.rot .stack{display:flex;flex-direction:column;animation:words 10s var(--ease) infinite}
+.rot .stack span{display:block;height:1.3em;line-height:1.3em}
+@keyframes words{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-1.3em)}50%,70%{transform:translateY(-2.6em)}75%,95%{transform:translateY(-3.9em)}100%{transform:translateY(-5.2em)}}
+
+/* Laufband */
+.ticker{margin-top:28px;background:var(--blue-dark);color:#fff;overflow:hidden;padding:12px 0;font-weight:700}
+.ticker-track{display:flex;width:max-content;animation:tick 34s linear infinite}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+.ticker-track span{display:inline-flex;align-items:center;white-space:nowrap}
+.ticker-track>span:not(.tcopy)::after,.tcopy span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);margin:0 22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Volumen-Balken */
+.vol{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:-4px 0 18px}
+.vol span{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--blue),var(--red));border-radius:inherit;transform-origin:left}
+.js .card.rv .vol span{transform:scaleX(0)}
+.js .card.in .vol span{transform:scaleX(1);transition:transform .9s var(--ease) .3s}
+
+/* Schritte: Strecke mit Transporter, der beim Scrollen mitfährt */
+.steps-track{position:relative;height:46px;margin:18px 0 -6px}
+.steps-track .line,.steps-track .fill{position:absolute;left:0;right:0;bottom:8px;height:4px;border-radius:4px}
+.steps-track .line{background:var(--line)}
+.steps-track .fill{background:var(--red);transform-origin:left;transform:scaleX(0)}
+.steps-track .tvan{position:absolute;left:0;bottom:7px;width:72px}
+.steps-track .tvan svg{transform:scaleX(-1)}
+.steps li::before{transition:background .3s var(--ease)}
+.steps li.done::before{background:var(--red)}
+
+/* Überschriften: rote Linie zeichnet sich */
+.section h2.rv::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--red);margin-top:10px;transform:scaleX(0);transform-origin:left}
+.section h2.rv.in::after{transform:scaleX(1);transition:transform .6s var(--ease) .15s}
+.prose h2.rv::after{display:none}
+
+/* Tabellenzeilen im Tab gestaffelt */
+.js .panel.rows-in tbody tr{animation:fade .32s var(--ease) both;animation-delay:calc(min(var(--r,0),12) * 25ms)}
+
+/* Anfahrt: pulsierender Standort-Pin */
+.map{position:relative}
+.pin{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:2}
+.pin::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid var(--red);animation:pinring 1.8s ease-out infinite}
+@keyframes pinring{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+
+/* WhatsApp: einmal wackeln */
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+
+/* Weiche Seitenwechsel (wo unterstützt) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+
+@media (prefers-reduced-motion:reduce){
+  .lane,.lane svg,.lane .wheel,.bob,.rot .stack,.ticker-track,.pin::after,.hero img.bg{animation:none!important}
+  .lane{transform:none!important}
+  .card .art::after{display:none}
+  .js .card.rv .vol span,.section h2.rv::after{transform:none!important}
+  .js .panel.rows-in tbody tr{animation:none!important}
+  .steps-track{display:none}
 }

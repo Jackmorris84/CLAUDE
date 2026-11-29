@@ -165,17 +165,25 @@ def min_price(k):
     return min(z["preise"][k] for z in NT["zeitraeume"] if z["preise"][k] is not None)
 
 
+def cnt(value, text, dec=0):
+    return f'<span class="cnt" data-count="{value}" data-dec="{dec}">{text}</span>'
+
+
 def veh_card(v, cta=True):
     k, name, size, h, b, l, vol, load = v
+    vnum = float(vol.split()[0].replace(",", "."))
+    pct = round(vnum / 13.2 * 100, 1)
+    mp = min_price(k)
     return f"""<article class="card">
-  <div class="art">{van(k)}</div>
+  <div class="art art-{k}"><div class="lane">{van(k)}</div></div>
   <div class="body">
     <h3>{name} <span style="color:var(--red)">({size})</span></h3>
-    <div class="price">ab {eur(min_price(k))}</div>
+    <div class="price">ab {cnt(mp, mp)} €</div>
     <ul class="specs">
-      <li><b>{vol}</b>Ladevolumen</li><li><b>{load}</b>Nutzlast</li>
+      <li><b>{cnt(vnum, vol.split()[0], 1)} m³</b>Ladevolumen</li><li><b>{load}</b>Nutzlast</li>
       <li><b>{l}</b>Ladelänge</li><li><b>{b} × {h}</b>Breite × Höhe</li>
     </ul>
+    <div class="vol" title="Ladevolumen im Vergleich zum Maxi" aria-hidden="true"><span style="--w:{pct}%"></span></div>
     <a class="btn btn-line" href="preise.html">Preise ansehen</a>
   </div>
 </article>"""
@@ -231,6 +239,11 @@ def write(fname, content):
 
 
 # ---------- Seiten ----------
+TICKER_ITEMS = ["Vollkasko inklusive", "10 % Rabatt für Studierende", "ab 45 € für 4 Stunden", "Nacht- &amp; Wochenendtarif",
+                "Langstrecke bis 1.200 km inklusive", "Kartons, Sackkarre &amp; Gurte", "Bockenheimer Landstr. 133"]
+TICK = "".join(f"<span>{t}</span>" for t in TICKER_ITEMS)
+
+
 def p_index():
     cards = "".join(veh_card(v) for v in VEH)
     lang = DATA["langstrecke"]["bloecke"][0]["preise"]["300"]
@@ -247,20 +260,22 @@ def p_index():
   <div class="container">
     <span class="kicker">Kleine Laster in Frankfurt</span>
     <h1>Transporter mieten an der Uni Frankfurt</h1>
+    <p class="rotline">Für Ihren <span class="rot" aria-hidden="true"><span class="stack"><span>Umzug</span><span>IKEA-Einkauf</span><span>Möbeltransport</span><span>Wochenend-Trip</span><span>Umzug</span></span></span><span class="sr-only">Umzug, IKEA-Einkauf, Möbeltransport oder Wochenend-Trip</span></p>
     <p>Ford Transit in drei Größen – mit Vollkasko, ab {eur(min_price("klein"))} für vier Stunden. Mitten in Bockenheim.</p>
     <div class="btn-row">
       <a class="btn btn-red" href="anfrage.html">Verfügbarkeit anfragen</a>
       <a class="btn btn-ghost" href="{tel_href(TEL1)}">Anrufen: {TEL1}</a>
     </div>
   </div>
-  <div class="road" aria-hidden="true"><div class="roadvan">{van("klein")}</div></div>
+  <div class="road" aria-hidden="true"><div class="roadvan v1"><div class="bob">{van("klein")}</div></div><div class="roadvan v2"><div class="bob">{van("gross")}</div></div><div class="roadvan v3"><div class="bob">{van("maxi")}</div></div></div>
 </section>
 <div class="container"><div class="usps">
-  <div class="usp"><strong>Vollkasko inklusive</strong><span>mit max. 1.200 € Selbstbeteiligung</span></div>
-  <div class="usp"><strong>10 % Rabatt für Studierende</strong><span>Goethe-Uni &amp; FH Frankfurt (Normaltarif)</span></div>
+  <div class="usp"><strong>Vollkasko inklusive</strong><span>mit max. {cnt(1200, "1.200")} € Selbstbeteiligung</span></div>
+  <div class="usp"><strong>{cnt(10, "10")} % Rabatt für Studierende</strong><span>Goethe-Uni &amp; FH Frankfurt (Normaltarif)</span></div>
   <div class="usp"><strong>Ab 4 Stunden</strong><span>auch Nacht-, Wochenend- und Langstreckentarif</span></div>
   <div class="usp"><strong>Direkt an der Uni</strong><span>Bockenheimer Landstr. 133</span></div>
 </div></div>
+<div class="ticker" aria-label="Unsere Vorteile"><div class="ticker-track">{TICK}<span class="tcopy" aria-hidden="true">{TICK}</span></div></div>
 
 <section class="section">
   <div class="container">
@@ -274,6 +289,7 @@ def p_index():
 <section class="section soft">
   <div class="container">
     <h2>So funktioniert’s</h2>
+    <div class="steps-track" aria-hidden="true"><span class="line"></span><span class="fill"></span><span class="tvan">{van("klein")}</span></div>
     <ol class="steps">
       <li><strong>Anfragen</strong>Auto und Zeitraum wählen und telefonisch, per Mail oder WhatsApp nach der Verfügbarkeit fragen.</li>
       <li><strong>Termin wird geblockt</strong>Ihren Wunschtermin blocken wir – soweit verfügbar.</li>
@@ -570,7 +586,7 @@ def p_anfahrt():
     </div>
     <p style="margin-top:16px"><small>Der Link öffnet OpenStreetMap in einem neuen Tab. Auf dieser Seite werden keine Karten von Drittanbietern geladen. {todo("Interaktive Karte mit geprüften Koordinaten folgt")}</small></p>
   </div>
-  <figure><img src="assets/img/lageplan.jpg" alt="Lageplan: Standort an der Uni Bockenheim zwischen Bockenheimer Landstraße und Senckenberganlage, nahe Westbahnhof" width="1000" height="925" loading="lazy"><figcaption>Lageplan (schematisch)</figcaption></figure>
+  <figure><div class="map"><span class="pin" style="left:66.3%;top:58.3%" aria-hidden="true"></span><img src="assets/img/lageplan.jpg" alt="Lageplan: Standort an der Uni Bockenheim zwischen Bockenheimer Landstraße und Senckenberganlage, nahe Westbahnhof" width="1000" height="925" loading="lazy"></div><figcaption>Lageplan (schematisch)</figcaption></figure>
 </div></section>"""
     write("anfahrt.html", layout("anfahrt.html", "Anfahrt – KFZ-Referat Autovermietung", "Bockenheimer Landstr. 133, Frankfurt: mit S-Bahn (Frankfurt-West) oder U-Bahn (Bockenheimer Warte) am besten erreichbar.", body))
 
