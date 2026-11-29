@@ -33,7 +33,7 @@ v3 bringt deutlich mehr Bewegung, auch auf dem Handy. Wichtigster Wunsch umgeset
 **Geprüft (Playwright):** keine Fehler; Karten-Wagen wandern nach links und kommen rechts wieder (z. B. 7 % → −25 % → −57 % → 100 %); Wort wechselt; Zähler enden auf richtigen Werten; nach Durchscrollen alles eingeblendet; kein seitlicher Überlauf mobil; mit „Bewegung reduzieren" steht alles still und ist sichtbar; ohne JavaScript alles sichtbar mit Endwerten.
 
 ## Offene Punkte
-- ❓ unklar: Hero-Transporter fahren weiter von links nach rechts. Sollen sie ebenfalls von rechts nach links fahren (einheitlich)?
+- ✅ Entscheidung Auftraggeber (2026-11-29): Hero-Transporter fahren jetzt ebenfalls vorwärts von rechts nach links (einheitlich mit den Karten). Nur der Transporter über „So funktioniert's" fährt beim Scrollen nach rechts (folgt dem Fortschritt 1→4).
 - ❓ unklar: Ist die Menge an Bewegung jetzt richtig, zu viel oder zu wenig?
 - Abweichung vom Plan: Die Schritte-Strecke läuft auf dem Handy waagerecht (nicht senkrecht), wirkt dort genauso. Die Straße in den Karten steht still, weil der Wagen durchs Bild fährt (realistischer).
 

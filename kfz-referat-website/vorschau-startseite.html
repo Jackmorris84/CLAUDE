@@ -219,10 +219,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
 .road::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(0,0,0,.16);border-radius:2px}
 @keyframes dash{to{background-position:-56px 0}}
 .roadvan{position:absolute;bottom:10px;left:0;width:110px;animation:drive 21s linear infinite;will-change:transform}
-@keyframes drive{from{transform:translateX(-140px)}to{transform:translateX(calc(100vw + 40px))}}
+@keyframes drive{from{transform:translateX(calc(100vw + 40px))}to{transform:translateX(-140px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .wheel{transform-box:fill-box;transform-origin:center}
-.roadvan svg{transform:scaleX(-1)}
 .roadvan .wheel{animation:spin .5s linear infinite reverse}
 
 /* Einblenden beim Scrollen (JS setzt .rv und .in) */
