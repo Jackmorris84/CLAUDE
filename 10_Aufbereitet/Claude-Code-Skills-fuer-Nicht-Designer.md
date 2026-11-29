@@ -9,7 +9,7 @@ entscheidung: offen
 tags: [skills, frontend, design]
 ---
 ## Kernaussage
-Das Video nennt drei Skills für Nicht-Designer: Taste Skill, Emil Kowalskis Motion Skill und Impeccable. Stand 2026-11-29 ist keiner davon bei mir installiert.
+Das Video nennt drei Skills für Nicht-Designer: Taste Skill, Emil Kowalskis Motion Skill und Impeccable. Am 2026-11-29 waren sie nicht installiert; am selben Tag habe ich sie nach `.claude/skills` im Vault-Repo installiert (siehe Details).
 
 ## Details
 - 1. **Taste Skill** – laut Screenshot "The Anti-Slop Frontend Framework for AI Agents".
@@ -17,7 +17,13 @@ Das Video nennt drei Skills für Nicht-Designer: Taste Skill, Emil Kowalskis Mot
 - 3. **Impeccable** – im Video nur der Name gezeigt.
 - Check Skills: `~/.claude/skills` enthält nur `session-start-hook`; synchronisierte claude.ai-Skills: docs, computer-use, chrome-browser, built-in-browser, import-memory, skill-creator, xlsx, pptx, pdf, docx. Kein Treffer für taste/motion/impeccable.
 - Im Vault gab es dazu vorher keine Notizen.
-- ❓ unklar: Genaue Repos/Installationswege der drei Skills (im Video nicht sichtbar, noch nicht recherchiert).
+- **Quellen/Installation (recherchiert 2026-11-29):**
+  - Taste Skill: github.com/Leonxlnx/taste-skill (MIT). Skillname `design-taste-frontend`, Version 2.5.1. Original-Install: `npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"`.
+  - Emil Kowalski Motion: github.com/emilkowalski/skills. Enthält u.a. `animate`, `improve-animations`, `review-animations`, `emil-design-eng`, `animation-performance`, `gestures`. Alle 20 Skills des Repos installiert.
+  - Impeccable: github.com/pbakaus/impeccable (Apache 2.0, Paul Bakaus), v4.12.0. Befehl `/impeccable` (u.a. shape, audit, polish, animate).
+- **Installiert:** per `git clone` und Kopie nach `.claude/skills/` (Projektebene, ~43 MB, davon 38 MB Assets von Taste Skill). Nicht per `npx skills add`, daher kein automatisches Update.
+- Beim Impeccable-Skript `scripts/impeccable` wurde der Code nicht geprüft. Nur per grep nach curl/wget/eval gesucht (Treffer vorhanden, nicht im Detail angesehen).
+- ❓ unklar: Ob die Skills im nächsten Session-Start automatisch geladen werden (noch nicht getestet).
 
 ## Wann brauche ich das?
 - Wenn ich Frontends/Landingpages mit Claude Code baue und das Design weniger "KI-generisch" aussehen soll.
