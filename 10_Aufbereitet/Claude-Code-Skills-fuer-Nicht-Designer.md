@@ -30,3 +30,8 @@ Das Video nennt drei Skills für Nicht-Designer: Taste Skill, Emil Kowalskis Mot
 
 ## Verknüpft mit
 - [[Second-Brain-Guide]]
+
+## Aktivieren (Stand 2026-11-29)
+- Skills in `.claude/skills/` werden beim **Start einer Session** geladen. In der Session, in der sie installiert wurden, sind sie noch nicht verfügbar. Neue Session im Repo starten.
+- Aufruf: per Slash-Befehl (`/animate`, `/improve-animations`, `/review-animations`, `/emil-design-eng`, `/impeccable`) oder automatisch, wenn die Aufgabe zur Skill-Beschreibung passt (z. B. "animiere diese Karte").
+- ❓ unklar: Noch nicht in einer neuen Session getestet.
