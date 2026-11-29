@@ -276,13 +276,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
 
 /* Fahrzeugkarten: Transporter fährt vorwärts von rechts nach links, Endlos-Loop */
 .card .art{position:relative;overflow:hidden}
-.card .art::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:2px;
+.card .art::after{content:"";position:absolute;left:8%;right:8%;bottom:14px;height:2px;
   background:repeating-linear-gradient(90deg,rgba(23,50,95,.25) 0 18px,transparent 18px 36px)}
-.lane{position:relative;z-index:1;animation:lane var(--dur,7s) linear infinite;animation-delay:var(--del,0s);will-change:transform}
-.art-klein{--dur:6s;--del:-3s}.art-gross{--dur:7s;--del:-2s}.art-maxi{--dur:8s;--del:-5s}
-@keyframes lane{from{transform:translateX(110%)}to{transform:translateX(-110%)}}
-.lane svg{animation:bob .38s ease-in-out infinite alternate}
-.lane .wheel{animation:spin .6s linear infinite reverse}
+/* Jeder Wagen bleibt in seinem Kasten: Ein- und Ausblenden an den Rändern per Maske */
+.lanebox{position:relative;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+.lane{width:var(--vw,70%);margin:0 auto;animation:lane var(--dur,7s) linear infinite;animation-delay:var(--del,0s);will-change:transform}
+.art-klein{--vw:64%;--tx:130%;--dur:6.5s;--del:-3.2s}.art-gross{--vw:72%;--tx:122%;--dur:7.5s;--del:-3.6s}.art-maxi{--vw:76%;--tx:118%;--dur:8.5s;--del:-4.2s}
+@keyframes lane{from{transform:translateX(var(--tx,120%))}to{transform:translateX(calc(var(--tx,120%) * -1))}}
+.vanimg{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 4px rgba(20,32,46,.18))}
+.lane .vanimg{animation:bob .38s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
 
 /* Hero: drei Transporter mit gleichem Tempo, versetzt */
@@ -319,7 +321,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
 .steps-track .line{background:var(--line)}
 .steps-track .fill{background:var(--red);transform-origin:left;transform:scaleX(0)}
 .steps-track .tvan{position:absolute;left:0;bottom:7px;width:72px}
-.steps-track .tvan svg{transform:scaleX(-1)}
+.steps-track .tvan img{transform:scaleX(-1)}
 .steps li::before{transition:background .3s var(--ease)}
 .steps li.done::before{background:var(--red)}
 
@@ -345,7 +347,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
 
 @media (prefers-reduced-motion:reduce){
-  .lane,.lane svg,.lane .wheel,.bob,.rot .stack,.ticker-track,.pin::after,.hero img.bg{animation:none!important}
+  .lane,.lane .vanimg,.bob,.rot .stack,.ticker-track,.pin::after,.hero img.bg{animation:none!important}
   .lane{transform:none!important}
   .card .art::after{display:none}
   .js .card.rv .vol span,.section h2.rv::after{transform:none!important}

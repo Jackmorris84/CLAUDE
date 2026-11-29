@@ -53,26 +53,12 @@ WA_TEXT = "Hallo KFZ-Referat, ich möchte die Verfügbarkeit eines Transporters 
 WA_URL = f"https://wa.me/{WHATSAPP}?text={quote(WA_TEXT)}"
 
 
-def hub(x, y):
-    return (f'<g class="wheel"><circle cx="{x}" cy="{y}" r="9" fill="#9AA8B8"/>'
-            f'<path d="M{x-9} {y}h18M{x} {y-9}v18" stroke="#14202E" stroke-width="2.4"/></g>')
+VAN_SIZE = {"klein": (495, 207), "gross": (548, 242), "maxi": (560, 235)}
 
 
-def van(kind):
-    H, L = {"klein": (62, 210), "gross": (78, 236), "maxi": (92, 262)}[kind]
-    x0, yb = 18, 112
-    top = yb - H
-    body = f"{x0},{yb} {x0},{yb-0.36*H:.0f} {x0+36},{yb-0.5*H:.0f} {x0+66},{top} {x0+L},{top} {x0+L},{yb}"
-    win = f"{x0+44},{yb-0.52*H:.0f} {x0+68},{top+7:.0f} {x0+92},{top+7:.0f} {x0+92},{yb-0.52*H:.0f}"
-    w1, w2 = x0 + 52, x0 + L - 50
-    return (f'<svg viewBox="0 0 300 140" role="img" aria-label="Ford Transit {kind}">'
-            f'<ellipse cx="150" cy="130" rx="125" ry="5" fill="#14202E" opacity=".12"/>'
-            f'<polygon points="{body}" fill="#D6001C"/>'
-            f'<polygon points="{win}" fill="#CFE0F2"/>'
-            f'<rect x="{x0+104}" y="{top+12}" width="{L-120}" height="{H*0.5:.0f}" rx="4" fill="#B80019"/>'
-            f'<rect x="{x0}" y="{yb-12}" width="{L}" height="12" fill="#17325F"/>'
-            f'<circle cx="{w1}" cy="{yb}" r="17" fill="#14202E"/>{hub(w1, yb)}'
-            f'<circle cx="{w2}" cy="{yb}" r="17" fill="#14202E"/>{hub(w2, yb)}</svg>')
+def van_img(kind, alt=""):
+    w, h = VAN_SIZE[kind]
+    return f'<img class="vanimg" src="assets/img/van-{kind}.png" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">'
 
 
 def layout(fname, title, desc, body, head_extra="", current=None, hero=False):
@@ -175,7 +161,7 @@ def veh_card(v, cta=True):
     pct = round(vnum / 13.2 * 100, 1)
     mp = min_price(k)
     return f"""<article class="card">
-  <div class="art art-{k}"><div class="lane">{van(k)}</div></div>
+  <div class="art art-{k}"><div class="lanebox"><div class="lane">{van_img(k, name)}</div></div></div>
   <div class="body">
     <h3>{name} <span style="color:var(--red)">({size})</span></h3>
     <div class="price">ab {cnt(mp, mp)} €</div>
@@ -267,7 +253,7 @@ def p_index():
       <a class="btn btn-ghost" href="{tel_href(TEL1)}">Anrufen: {TEL1}</a>
     </div>
   </div>
-  <div class="road" aria-hidden="true"><div class="roadvan v1"><div class="bob">{van("klein")}</div></div><div class="roadvan v2"><div class="bob">{van("gross")}</div></div><div class="roadvan v3"><div class="bob">{van("maxi")}</div></div></div>
+  <div class="road" aria-hidden="true"><div class="roadvan v1"><div class="bob">{van_img("klein")}</div></div><div class="roadvan v2"><div class="bob">{van_img("gross")}</div></div><div class="roadvan v3"><div class="bob">{van_img("maxi")}</div></div></div>
 </section>
 <div class="container"><div class="usps">
   <div class="usp"><strong>Vollkasko inklusive</strong><span>mit max. {cnt(1200, "1.200")} € Selbstbeteiligung</span></div>
@@ -289,7 +275,7 @@ def p_index():
 <section class="section soft">
   <div class="container">
     <h2>So funktioniert’s</h2>
-    <div class="steps-track" aria-hidden="true"><span class="line"></span><span class="fill"></span><span class="tvan">{van("klein")}</span></div>
+    <div class="steps-track" aria-hidden="true"><span class="line"></span><span class="fill"></span><span class="tvan">{van_img("klein")}</span></div>
     <ol class="steps">
       <li><strong>Anfragen</strong>Auto und Zeitraum wählen und telefonisch, per Mail oder WhatsApp nach der Verfügbarkeit fragen.</li>
       <li><strong>Termin wird geblockt</strong>Ihren Wunschtermin blocken wir – soweit verfügbar.</li>
@@ -337,7 +323,7 @@ def p_fahrzeuge():
     body = page_head("Unser Wagenangebot", "Drei Größen – alle Ford Transit, alle vollkaskoversichert.") + f"""
 <section class="section"><div class="container">
   <div class="grid c3">{cards}</div>
-  <div class="note">Die Fahrzeugabbildungen sind schematisch. {todo("Fahrzeugfotos pro Größe fehlen noch")}</div>
+  <div class="note">Die Abbildungen zeigen den jeweiligen Fahrzeugtyp; Farbe und Beschriftung der Mietwagen können abweichen.</div>
 </div></section>
 <section class="section soft"><div class="container">
   <h2>Ein Blick in den Fuhrpark</h2>

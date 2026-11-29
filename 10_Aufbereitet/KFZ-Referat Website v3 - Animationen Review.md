@@ -43,3 +43,10 @@ v3 bringt deutlich mehr Bewegung, auch auf dem Handy. Wichtigster Wunsch umgeset
 ## Verknüpft mit
 - [[KFZ-Referat Website v2 - Bewegung]]
 - [[KFZ-Referat Website v1 - Stand]]
+
+## Nachtrag 2026-11-29: Fahrzeugbilder und „eigener Kasten"
+- Wunsch Auftraggeber: Transporter sollen in ihrem eigenen Kasten fahren, nicht scheinbar durch die Nachbarkarten, und so aussehen wie auf dem Screenshot „Unser Wagenangebot".
+- Umsetzung: Die drei roten Ford-Transit-Seitenansichten wurden aus dem Screenshot `00_Inbox/KFZ-Referat-Screenshots/84d323ba-image.png` ausgeschnitten, freigestellt und gespiegelt (Kabine nach links = Fahrtrichtung). Skript: `kfz-referat-website/tools/extract_vans.py`, Dateien: `site/assets/img/van-klein.png`, `van-gross.png`, `van-maxi.png`. Verwendet in Fahrzeugkarten, Hero-Straße und Schritte-Strecke; die gezeichneten SVG-Transporter sind entfernt.
+- „Eigener Kasten": Jeder Wagen blendet am rechten Rand seiner Karte weich ein und am linken weich aus (Maske). Gemessen: Am Schleifenanfang steht er vollständig rechts außerhalb, am Ende vollständig links außerhalb seines Kastens, er springt also nie. Größen im Verhältnis (Klein 64 %, Groß 72 %, Maxi 76 % der Kartenbreite).
+- Geprüft: alle 11 Seiten ohne Fehler und ohne seitlichen Überlauf am Handy; Bilder laden auch ohne JavaScript; mit „Bewegung reduzieren" steht alles still.
+- ❓ unklar: Die Bilder stammen aus dem Bestands-Screenshot und sind nur mittel aufgelöst. Originaldateien wären schärfer. Die Räder drehen nicht mehr (Fotos statt Zeichnung); die Wagen federn leicht.
