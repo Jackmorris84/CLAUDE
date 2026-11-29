@@ -50,3 +50,10 @@ v3 bringt deutlich mehr Bewegung, auch auf dem Handy. Wichtigster Wunsch umgeset
 - „Eigener Kasten": Jeder Wagen blendet am rechten Rand seiner Karte weich ein und am linken weich aus (Maske). Gemessen: Am Schleifenanfang steht er vollständig rechts außerhalb, am Ende vollständig links außerhalb seines Kastens, er springt also nie. Größen im Verhältnis (Klein 64 %, Groß 72 %, Maxi 76 % der Kartenbreite).
 - Geprüft: alle 11 Seiten ohne Fehler und ohne seitlichen Überlauf am Handy; Bilder laden auch ohne JavaScript; mit „Bewegung reduzieren" steht alles still.
 - ❓ unklar: Die Bilder stammen aus dem Bestands-Screenshot und sind nur mittel aufgelöst. Originaldateien wären schärfer. Die Räder drehen nicht mehr (Fotos statt Zeichnung); die Wagen federn leicht.
+
+## Nachtrag 2 (2026-11-29): saubere Fahrzeuge, drehende Räder, Laufband, Menü
+- **Fahrzeuge sauber freigestellt:** Weiß zwischen den Reifen, alles unter den Reifen (roter/grauer Bodenstreifen) und helle Säume entfernt; lose Sprenkel gelöscht. **Kein Schatten** mehr (Schlagschatten und Strichlinie unter den Autos in den Karten entfernt). Priorität des Auftraggebers: das Weiße komplett weg, wichtiger als drehende Räder.
+- **Räder drehen:** Räder sind vom Wagenbild getrennt (`wheel-*.png`), aus der sauberen oberen Radhälfte gespiegelt gebaut (kein Boden im Rad), und drehen passend zur Fahrt nach links. Karosserie: `vanbody-*.png`, Positionen: `van-geo.json`. Alles erzeugt durch `tools/extract_vans.py` (gemessene Radkreise und Unterkante pro Fahrzeug im Skript).
+- **Laufband steht still** (Wunsch: „Begriffe sollen sich nicht drehen über den Autos"); Begriffe stehen zentriert nebeneinander.
+- **Menü schließt sich** bei Klick irgendwo auf die Seite, Klick auf einen Menüpunkt, Escape, Scrollen oder breitem Bildschirm. Ohne JavaScript (z. B. Datei-Vorschau, in der Skripte blockiert sind) wird das Menü jetzt kompakt als Zeile angezeigt statt dauerhaft aufgeklappt.
+- Geprüft: Menü auf/zu (Klick daneben, Escape), Laufband ohne Animation, Räder drehen, keine Fehler.

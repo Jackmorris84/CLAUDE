@@ -83,10 +83,14 @@
   /* Mobile Navigation */
   var tg = d.querySelector(".nav-toggle"), nav = d.getElementById("nav");
   if (tg && nav) {
-    tg.addEventListener("click", function () {
-      var o = nav.classList.toggle("open");
-      tg.setAttribute("aria-expanded", o ? "true" : "false");
-    });
+    var setOpen = function (o) { nav.classList.toggle("open", o); tg.setAttribute("aria-expanded", o ? "true" : "false"); };
+    tg.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!nav.classList.contains("open")); });
+    // Schließen: Klick irgendwo außerhalb, Klick auf einen Menüpunkt, Escape, Scrollen, breiter Bildschirm
+    d.addEventListener("click", function (e) { if (nav.classList.contains("open") && !nav.contains(e.target)) setOpen(false); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); tg.focus(); } });
+    window.addEventListener("scroll", function () { if (nav.classList.contains("open") && window.scrollY > 120) setOpen(false); }, { passive: true });
+    window.addEventListener("resize", function () { if (window.innerWidth >= 900) setOpen(false); });
   }
 
   /* Tabs (Preise) */

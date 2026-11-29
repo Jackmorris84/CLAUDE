@@ -53,12 +53,18 @@ WA_TEXT = "Hallo KFZ-Referat, ich möchte die Verfügbarkeit eines Transporters 
 WA_URL = f"https://wa.me/{WHATSAPP}?text={quote(WA_TEXT)}"
 
 
-VAN_SIZE = {"klein": (495, 207), "gross": (548, 242), "maxi": (560, 235)}
+VAN_GEO = json.load(open(os.path.join(OUT, "assets/img/van-geo.json"), encoding="utf-8"))
 
 
 def van_img(kind, alt=""):
-    w, h = VAN_SIZE[kind]
-    return f'<img class="vanimg" src="assets/img/van-{kind}.png" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+    """Fahrzeug aus Karosserie + zwei drehbaren Rädern (Bilder aus tools/extract_vans.py)."""
+    g = VAN_GEO[kind]
+    wheels = "".join(
+        f'<img class="wheel" src="assets/img/wheel-{kind}.png" alt="" style="left:{w["left"]}%;top:{w["top"]}%;width:{w["size"]}%">'
+        for w in g["wheels"])
+    label = f' role="img" aria-label="{alt}"' if alt else ' aria-hidden="true"'
+    return (f'<span class="van"{label}><img class="vanbody" src="assets/img/vanbody-{kind}.png" alt="" '
+            f'width="{g["W"]}" height="{g["H"]}" decoding="async">{wheels}</span>')
 
 
 def layout(fname, title, desc, body, head_extra="", current=None, hero=False):
@@ -261,7 +267,7 @@ def p_index():
   <div class="usp"><strong>Ab 4 Stunden</strong><span>auch Nacht-, Wochenend- und Langstreckentarif</span></div>
   <div class="usp"><strong>Direkt an der Uni</strong><span>Bockenheimer Landstr. 133</span></div>
 </div></div>
-<div class="ticker" aria-label="Unsere Vorteile"><div class="ticker-track">{TICK}<span class="tcopy" aria-hidden="true">{TICK}</span></div></div>
+<div class="ticker" aria-label="Unsere Vorteile"><div class="ticker-track">{TICK}</div></div>
 
 <section class="section">
   <div class="container">
