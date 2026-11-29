@@ -5,6 +5,30 @@
   d.documentElement.classList.remove("no-js");
   d.documentElement.classList.add("js");
 
+
+  /* Bewegung: Einblenden beim Scrollen, Kopfzeile, Rechner-Puls */
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hdr = d.querySelector(".site-header");
+  if (hdr) {
+    var onScroll = function () { hdr.classList.toggle("scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+  if (!reduce && "IntersectionObserver" in window) {
+    var groups = d.querySelectorAll(".usps,.grid,.steps,.contact,.container");
+    var sel = ".card,.usp,.steps li,.note,.table-wrap,figure,.section h2,.section .lead";
+    var targets = [];
+    d.querySelectorAll("main " + sel.split(",").join(", main ")).forEach(function (el) {
+      if (el.closest("form") || el.closest(".az-entry")) return;
+      var sibs = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(sel); }) : [el];
+      el.style.setProperty("--i", Math.min(sibs.indexOf(el), 5));
+      el.classList.add("rv"); targets.push(el);
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
   /* Mobile Navigation */
   var tg = d.querySelector(".nav-toggle"), nav = d.getElementById("nav");
   if (tg && nav) {
@@ -97,6 +121,7 @@
         html = '<div class="sum">' + eur(tot - rab) + '</div><small>Grundgebühr ' + eur(g) + " + " + km + " km à " + eur(T.normaltarif.kmPreis[veh]) + (rab ? " − 10 % Studierendenrabatt" : "") + ", inkl. MwSt. und Vollkasko</small>";
       }
       out.innerHTML = html + "<br><small>Richtpreis, unverbindlich. Verbindlich ist der Vertrag im Büro.</small>";
+      var sm = out.querySelector(".sum"); if (sm && !reduce) { sm.classList.remove("bump"); void sm.offsetWidth; sm.classList.add("bump"); }
     }
     ["tarif", "fz"].forEach(function (n) { el(n).addEventListener("change", sync); });
     ["zeit", "student"].forEach(function (n) { el(n).addEventListener("change", calc); });

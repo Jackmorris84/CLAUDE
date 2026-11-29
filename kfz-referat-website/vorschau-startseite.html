@@ -193,6 +193,95 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
 
 @media print{.site-header,.wa-float,.draft,.nav-toggle{display:none}}
 .panel h2{margin-top:20px}
+
+/* ================= Bewegung =================
+   Regeln: Ease-out beim Erscheinen, UI-Bewegung unter 300 ms, nur transform/opacity,
+   Druck-Effekt auf Buttons, gestaffelte Eintritte, alles aus bei "Bewegung reduzieren". */
+:root{--ease:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+
+/* Hero: Eintritt beim Laden */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+.hero img.bg{animation:zoom 24s ease-out forwards;transform-origin:60% 50%}
+.hero .kicker{animation:rise .5s var(--ease) both}
+.hero h1{animation:rise .6s var(--ease) .08s both}
+.hero p{animation:rise .6s var(--ease) .16s both}
+.hero .btn-row{animation:rise .6s var(--ease) .24s both}
+.page-head h1{animation:rise .5s var(--ease) both}
+.page-head p{animation:rise .5s var(--ease) .08s both}
+
+/* Straße mit fahrendem Transporter */
+.hero .container{padding-bottom:120px}
+.road{position:absolute;left:0;right:0;bottom:30px;height:64px;z-index:1;overflow:hidden;pointer-events:none}
+.road::before{content:"";position:absolute;left:0;right:0;bottom:12px;height:3px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 28px,transparent 28px 56px);
+  animation:dash 1.6s linear infinite}
+.road::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(0,0,0,.16);border-radius:2px}
+@keyframes dash{to{background-position:-56px 0}}
+.roadvan{position:absolute;bottom:10px;left:0;width:110px;animation:drive 18s linear infinite}
+@keyframes drive{from{transform:translateX(-140px)}to{transform:translateX(calc(100vw + 40px))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wheel{transform-box:fill-box;transform-origin:center}
+.roadvan svg{transform:scaleX(-1)}
+.roadvan .wheel{animation:spin .5s linear infinite reverse}
+
+/* Einblenden beim Scrollen (JS setzt .rv und .in) */
+.js .rv{opacity:0;transform:translateY(18px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0)*60ms)}
+
+/* Fahrzeugkarten: Transporter rollt ein, Räder drehen */
+@keyframes roll{from{transform:translateX(46px);opacity:0}to{transform:none;opacity:1}}
+.card.in .art svg{animation:roll .8s var(--ease) calc(var(--i,0)*60ms + 120ms) both}
+.card.in .art .wheel{animation:spin .8s var(--ease) calc(var(--i,0)*60ms + 120ms) 1 reverse both}
+@media(hover:hover){
+  .card{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(20,32,46,.14)}
+  .card:hover .art .wheel{animation:spin .7s linear infinite reverse}
+  .usp{transition:transform .2s var(--ease)}.usp:hover{transform:translateY(-3px)}
+  .nav a:not(.btn){position:relative}
+  .nav a:not(.btn)::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  .nav a:not(.btn):hover::after,.nav a[aria-current="page"]::after{transform:scaleX(1)}
+}
+
+/* Buttons: spürbarer Druck, schnelle Rückmeldung */
+.btn,.tab{transition:background .15s,color .15s,transform .16s var(--ease),box-shadow .2s var(--ease)}
+@media(hover:hover){.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(20,32,46,.18)}}
+.btn:active,.tab:active{transform:scale(.97);box-shadow:none}
+
+/* Kopfzeile: Schatten erst beim Scrollen */
+.site-header{transition:box-shadow .25s var(--ease)}
+.site-header.scrolled{box-shadow:0 4px 18px rgba(20,32,46,.1)}
+
+/* Schritte: Zahl poppt, Karte rückt nach */
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.steps li.in::before{animation:pop .45s var(--ease) calc(var(--i,0)*60ms + 200ms) both}
+
+/* Tabs und Rechner */
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.js .panel:not([hidden]){animation:fade .3s var(--ease)}
+@keyframes bump{0%{transform:scale(.96);opacity:.55}100%{transform:none;opacity:1}}
+.result .sum.bump{animation:bump .28s var(--ease)}
+
+/* Mobile Menü gleitet auf */
+@media(max-width:899px){
+  .js .nav{display:block;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s var(--ease),transform .2s var(--ease),visibility 0s .2s}
+  .js .nav.open{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+}
+
+/* WhatsApp: sanfter Puls alle paar Sekunden */
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,168,85,.55),0 4px 16px rgba(0,0,0,.28)}70%,100%{box-shadow:0 0 0 16px rgba(31,168,85,0),0 4px 16px rgba(0,0,0,.28)}}
+.wa-float{animation:ping 3.2s ease-out 2s infinite;transition:transform .16s var(--ease),background .15s}
+.wa-float:active{transform:scale(.95)}
+
+/* Öffnungsstatus: leuchtender Punkt */
+.status.open::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1FA855;margin-right:6px;animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1!important;transform:none!important}
+  .road,.roadvan{display:none}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRental", "name": "KFZ-Referat Autovermietung", "telephone": ["+4969705469", "+496979823048"], "email": "transporter@kfz-referat.de", "address": {"@type": "PostalAddress", "streetAddress": "Bockenheimer Landstr. 133", "postalCode": "60325", "addressLocality": "Frankfurt am Main", "addressCountry": "DE"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:30", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "09:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "17:00", "closes": "18:00"}]}</script>
 </head>
@@ -222,6 +311,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
       <a class="btn btn-ghost" href="tel:+4969705469">Anrufen: 069/70 54 69</a>
     </div>
   </div>
+  <div class="road" aria-hidden="true"><div class="roadvan"><svg viewBox="0 0 300 140" role="img" aria-label="Ford Transit klein"><ellipse cx="150" cy="130" rx="125" ry="5" fill="#14202E" opacity=".12"/><polygon points="18,112 18,90 54,81 84,50 228,50 228,112" fill="#D6001C"/><polygon points="62,80 86,57 110,57 110,80" fill="#CFE0F2"/><rect x="122" y="62" width="90" height="31" rx="4" fill="#B80019"/><rect x="18" y="100" width="210" height="12" fill="#17325F"/><circle cx="70" cy="112" r="17" fill="#14202E"/><g class="wheel"><circle cx="70" cy="112" r="9" fill="#9AA8B8"/><path d="M61 112h18M70 103v18" stroke="#14202E" stroke-width="2.4"/></g><circle cx="178" cy="112" r="17" fill="#14202E"/><g class="wheel"><circle cx="178" cy="112" r="9" fill="#9AA8B8"/><path d="M169 112h18M178 103v18" stroke="#14202E" stroke-width="2.4"/></g></svg></div></div>
 </section>
 <div class="container"><div class="usps">
   <div class="usp"><strong>Vollkasko inklusive</strong><span>mit max. 1.200 € Selbstbeteiligung</span></div>
@@ -235,7 +325,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
     <h2>Unsere Transporter</h2>
     <p class="lead">Vom Kleintransporter bis zum Maxi mit 13,2&nbsp;m³ Ladevolumen.</p>
     <div class="grid c3"><article class="card">
-  <div class="art"><svg viewBox="0 0 300 140" role="img" aria-label="Ford Transit klein"><ellipse cx="150" cy="130" rx="125" ry="5" fill="#14202E" opacity=".12"/><polygon points="18,112 18,90 54,81 84,50 228,50 228,112" fill="#D6001C"/><polygon points="62,80 86,57 110,57 110,80" fill="#CFE0F2"/><rect x="122" y="62" width="90" height="31" rx="4" fill="#B80019"/><rect x="18" y="100" width="210" height="12" fill="#17325F"/><circle cx="70" cy="112" r="17" fill="#14202E"/><circle cx="70" cy="112" r="7" fill="#9AA8B8"/><circle cx="178" cy="112" r="17" fill="#14202E"/><circle cx="178" cy="112" r="7" fill="#9AA8B8"/></svg></div>
+  <div class="art"><svg viewBox="0 0 300 140" role="img" aria-label="Ford Transit klein"><ellipse cx="150" cy="130" rx="125" ry="5" fill="#14202E" opacity=".12"/><polygon points="18,112 18,90 54,81 84,50 228,50 228,112" fill="#D6001C"/><polygon points="62,80 86,57 110,57 110,80" fill="#CFE0F2"/><rect x="122" y="62" width="90" height="31" rx="4" fill="#B80019"/><rect x="18" y="100" width="210" height="12" fill="#17325F"/><circle cx="70" cy="112" r="17" fill="#14202E"/><g class="wheel"><circle cx="70" cy="112" r="9" fill="#9AA8B8"/><path d="M61 112h18M70 103v18" stroke="#14202E" stroke-width="2.4"/></g><circle cx="178" cy="112" r="17" fill="#14202E"/><g class="wheel"><circle cx="178" cy="112" r="9" fill="#9AA8B8"/><path d="M169 112h18M178 103v18" stroke="#14202E" stroke-width="2.4"/></g></svg></div>
   <div class="body">
     <h3>Ford Transit Custom <span style="color:var(--red)">(Klein)</span></h3>
     <div class="price">ab 45 €</div>
@@ -246,7 +336,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
     <a class="btn btn-line" href="preise.html">Preise ansehen</a>
   </div>
 </article><article class="card">
-  <div class="art"><svg viewBox="0 0 300 140" role="img" aria-label="Ford Transit gross"><ellipse cx="150" cy="130" rx="125" ry="5" fill="#14202E" opacity=".12"/><polygon points="18,112 18,84 54,73 84,34 254,34 254,112" fill="#D6001C"/><polygon points="62,71 86,41 110,41 110,71" fill="#CFE0F2"/><rect x="122" y="46" width="116" height="39" rx="4" fill="#B80019"/><rect x="18" y="100" width="236" height="12" fill="#17325F"/><circle cx="70" cy="112" r="17" fill="#14202E"/><circle cx="70" cy="112" r="7" fill="#9AA8B8"/><circle cx="204" cy="112" r="17" fill="#14202E"/><circle cx="204" cy="112" r="7" fill="#9AA8B8"/></svg></div>
+  <div class="art"><svg viewBox="0 0 300 140" role="img" aria-label="Ford Transit gross"><ellipse cx="150" cy="130" rx="125" ry="5" fill="#14202E" opacity=".12"/><polygon points="18,112 18,84 54,73 84,34 254,34 254,112" fill="#D6001C"/><polygon points="62,71 86,41 110,41 110,71" fill="#CFE0F2"/><rect x="122" y="46" width="116" height="39" rx="4" fill="#B80019"/><rect x="18" y="100" width="236" height="12" fill="#17325F"/><circle cx="70" cy="112" r="17" fill="#14202E"/><g class="wheel"><circle cx="70" cy="112" r="9" fill="#9AA8B8"/><path d="M61 112h18M70 103v18" stroke="#14202E" stroke-width="2.4"/></g><circle cx="204" cy="112" r="17" fill="#14202E"/><g class="wheel"><circle cx="204" cy="112" r="9" fill="#9AA8B8"/><path d="M195 112h18M204 103v18" stroke="#14202E" stroke-width="2.4"/></g></svg></div>
   <div class="body">
     <h3>Ford Transit 3,1 t <span style="color:var(--red)">(Groß)</span></h3>
     <div class="price">ab 55 €</div>
@@ -257,7 +347,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
     <a class="btn btn-line" href="preise.html">Preise ansehen</a>
   </div>
 </article><article class="card">
-  <div class="art"><svg viewBox="0 0 300 140" role="img" aria-label="Ford Transit maxi"><ellipse cx="150" cy="130" rx="125" ry="5" fill="#14202E" opacity=".12"/><polygon points="18,112 18,79 54,66 84,20 280,20 280,112" fill="#D6001C"/><polygon points="62,64 86,27 110,27 110,64" fill="#CFE0F2"/><rect x="122" y="32" width="142" height="46" rx="4" fill="#B80019"/><rect x="18" y="100" width="262" height="12" fill="#17325F"/><circle cx="70" cy="112" r="17" fill="#14202E"/><circle cx="70" cy="112" r="7" fill="#9AA8B8"/><circle cx="230" cy="112" r="17" fill="#14202E"/><circle cx="230" cy="112" r="7" fill="#9AA8B8"/></svg></div>
+  <div class="art"><svg viewBox="0 0 300 140" role="img" aria-label="Ford Transit maxi"><ellipse cx="150" cy="130" rx="125" ry="5" fill="#14202E" opacity=".12"/><polygon points="18,112 18,79 54,66 84,20 280,20 280,112" fill="#D6001C"/><polygon points="62,64 86,27 110,27 110,64" fill="#CFE0F2"/><rect x="122" y="32" width="142" height="46" rx="4" fill="#B80019"/><rect x="18" y="100" width="262" height="12" fill="#17325F"/><circle cx="70" cy="112" r="17" fill="#14202E"/><g class="wheel"><circle cx="70" cy="112" r="9" fill="#9AA8B8"/><path d="M61 112h18M70 103v18" stroke="#14202E" stroke-width="2.4"/></g><circle cx="230" cy="112" r="17" fill="#14202E"/><g class="wheel"><circle cx="230" cy="112" r="9" fill="#9AA8B8"/><path d="M221 112h18M230 103v18" stroke="#14202E" stroke-width="2.4"/></g></svg></div>
   <div class="body">
     <h3>Ford Transit 3,5 t <span style="color:var(--red)">(Maxi)</span></h3>
     <div class="price">ab 80 €</div>
@@ -351,6 +441,30 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
   d.documentElement.classList.remove("no-js");
   d.documentElement.classList.add("js");
 
+
+  /* Bewegung: Einblenden beim Scrollen, Kopfzeile, Rechner-Puls */
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hdr = d.querySelector(".site-header");
+  if (hdr) {
+    var onScroll = function () { hdr.classList.toggle("scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+  if (!reduce && "IntersectionObserver" in window) {
+    var groups = d.querySelectorAll(".usps,.grid,.steps,.contact,.container");
+    var sel = ".card,.usp,.steps li,.note,.table-wrap,figure,.section h2,.section .lead";
+    var targets = [];
+    d.querySelectorAll("main " + sel.split(",").join(", main ")).forEach(function (el) {
+      if (el.closest("form") || el.closest(".az-entry")) return;
+      var sibs = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(sel); }) : [el];
+      el.style.setProperty("--i", Math.min(sibs.indexOf(el), 5));
+      el.classList.add("rv"); targets.push(el);
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
   /* Mobile Navigation */
   var tg = d.querySelector(".nav-toggle"), nav = d.getElementById("nav");
   if (tg && nav) {
@@ -443,6 +557,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px sol
         html = '<div class="sum">' + eur(tot - rab) + '</div><small>Grundgebühr ' + eur(g) + " + " + km + " km à " + eur(T.normaltarif.kmPreis[veh]) + (rab ? " − 10 % Studierendenrabatt" : "") + ", inkl. MwSt. und Vollkasko</small>";
       }
       out.innerHTML = html + "<br><small>Richtpreis, unverbindlich. Verbindlich ist der Vertrag im Büro.</small>";
+      var sm = out.querySelector(".sum"); if (sm && !reduce) { sm.classList.remove("bump"); void sm.offsetWidth; sm.classList.add("bump"); }
     }
     ["tarif", "fz"].forEach(function (n) { el(n).addEventListener("change", sync); });
     ["zeit", "student"].forEach(function (n) { el(n).addEventListener("change", calc); });

@@ -53,6 +53,11 @@ WA_TEXT = "Hallo KFZ-Referat, ich möchte die Verfügbarkeit eines Transporters 
 WA_URL = f"https://wa.me/{WHATSAPP}?text={quote(WA_TEXT)}"
 
 
+def hub(x, y):
+    return (f'<g class="wheel"><circle cx="{x}" cy="{y}" r="9" fill="#9AA8B8"/>'
+            f'<path d="M{x-9} {y}h18M{x} {y-9}v18" stroke="#14202E" stroke-width="2.4"/></g>')
+
+
 def van(kind):
     H, L = {"klein": (62, 210), "gross": (78, 236), "maxi": (92, 262)}[kind]
     x0, yb = 18, 112
@@ -66,8 +71,8 @@ def van(kind):
             f'<polygon points="{win}" fill="#CFE0F2"/>'
             f'<rect x="{x0+104}" y="{top+12}" width="{L-120}" height="{H*0.5:.0f}" rx="4" fill="#B80019"/>'
             f'<rect x="{x0}" y="{yb-12}" width="{L}" height="12" fill="#17325F"/>'
-            f'<circle cx="{w1}" cy="{yb}" r="17" fill="#14202E"/><circle cx="{w1}" cy="{yb}" r="7" fill="#9AA8B8"/>'
-            f'<circle cx="{w2}" cy="{yb}" r="17" fill="#14202E"/><circle cx="{w2}" cy="{yb}" r="7" fill="#9AA8B8"/></svg>')
+            f'<circle cx="{w1}" cy="{yb}" r="17" fill="#14202E"/>{hub(w1, yb)}'
+            f'<circle cx="{w2}" cy="{yb}" r="17" fill="#14202E"/>{hub(w2, yb)}</svg>')
 
 
 def layout(fname, title, desc, body, head_extra="", current=None, hero=False):
@@ -248,6 +253,7 @@ def p_index():
       <a class="btn btn-ghost" href="{tel_href(TEL1)}">Anrufen: {TEL1}</a>
     </div>
   </div>
+  <div class="road" aria-hidden="true"><div class="roadvan">{van("klein")}</div></div>
 </section>
 <div class="container"><div class="usps">
   <div class="usp"><strong>Vollkasko inklusive</strong><span>mit max. 1.200 € Selbstbeteiligung</span></div>
