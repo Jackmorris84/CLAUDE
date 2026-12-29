@@ -20,7 +20,6 @@ Zum Einfügen in den Skill, bei Schritt 7:
 - Je Seite ein eigener Seitentitel, eine eigene Meta-Beschreibung und genau eine H1.
 - sitemap.xml, robots.txt und Canonical-Link je Seite; kein versehentliches noindex.
 - Sprechende Adressen (/speisekarte statt /seite2) und beschreibende Alt-Texte.
-- Speisekarte als Text auf der Seite, nicht nur als PDF oder Bild.
 - Nach dem Livegang die Seite in der Google Search Console anmelden (macht der Inhaber oder mit seiner Zustimmung).
 
 ## Wann brauche ich das?
