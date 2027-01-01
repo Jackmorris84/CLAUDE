@@ -20,6 +20,7 @@ Ein Couple-Edit im Hochformat mit einem Liebeslied, ohne harte Schnitte: weiche 
 - 12–15 s Ende: schönstes Paarbild, länger stehen lassen, Schlusstext
 - Material: etwa 10–20 Clips oder Fotos
 - Song: „Die With A Smile" (Lady Gaga, Bruno Mars)
+- Titel im Edit: „Jannik & Sena"
 - ❓ unklar: welcher Ausschnitt des Songs
 
 ## Wann brauche ich das?
