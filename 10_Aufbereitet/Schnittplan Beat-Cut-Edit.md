@@ -18,7 +18,10 @@ Ein kurzes Hochformat-Edit aus eigenen Clips und Fotos, mit harten Schnitten auf
 - 6–12 s Drop: ein Schnitt pro Takt, Punch-ins, weißer Blitz auf den großen Schlägen
 - 12–15 s Ende: ruhigster oder schönster Moment, länger stehen lassen, Schlusstext
 - Material: etwa 15–25 kurze Clips oder Fotos
-- ❓ unklar: Thema des Edits und Song sind noch offen
+- Thema: Couple-Edit mit einem Liebeslied
+- Bei ruhigem Liebeslied: Schnitte auf jeden 2. bis 4. Takt, sanfte Zooms, Blitze nur beim Refrain
+- Aufbau: Anfänge → gemeinsame Momente → Nähe beim Refrain → schönstes Paarbild am Ende
+- ❓ unklar: Song ist noch offen
 
 ## Wann brauche ich das?
 - Wenn ich ein Reel oder TikTok aus eigenem Material schneiden will
