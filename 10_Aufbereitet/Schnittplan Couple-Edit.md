@@ -19,7 +19,8 @@ Ein Couple-Edit im Hochformat mit einem Liebeslied, ohne harte Schnitte: weiche 
 - 6–12 s Refrain: Nähe und gemeinsame Momente, etwas schnellere, weiterhin weiche Wechsel
 - 12–15 s Ende: schönstes Paarbild, länger stehen lassen, Schlusstext
 - Material: etwa 10–20 Clips oder Fotos
-- ❓ unklar: Song ist noch offen
+- Song: „Die With A Smile" (Lady Gaga, Bruno Mars)
+- ❓ unklar: welcher Ausschnitt des Songs
 
 ## Wann brauche ich das?
 - Wenn ich ein romantisches Reel oder TikTok aus eigenem Material schneiden will
